@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faizan Ahmad | Podcast & Video Editor, Videographer | Lahore, remote worldwide</title>
+<meta name="description" content="Faizan Ahmad (STRKE): podcast editor, short-form reel editor, videographer and photographer in Lahore, Pakistan. 4+ years editing podcasts. Talking-head reels, Dubai real estate, restaurants, malls, doctors, AI thought leaders, events and documentaries. Remote for US, UK, UAE and worldwide clients.">
+<meta name="author" content="Faizan Ahmad">
+<meta name="theme-color" content="#0b0612">
+<!-- TODO: once the site is live, add: <link rel="canonical" href="https://YOUR-SITE.netlify.app/"> and put the same URL in og:url below -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faizan Ahmad | Podcast & Video Editor">
+<meta property="og:description" content="Podcasts, talking-head reels, brand films and documentaries. Cut in Lahore, delivered worldwide. First cut in 2 days.">
+<meta property="og:image" content="og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content=""><!-- TODO: live URL -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@FaizanAhmadVid">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0612'/%3E%3Ctext x='32' y='45' font-family='Impact,sans-serif' font-size='38' text-anchor='middle' fill='%23ff3d7f'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Faizan Ahmad","jobTitle":"Podcast & Video Editor, Videographer, Photographer",
+ "worksFor":{"@type":"Organization","name":"STRKE"},
+ "address":{"@type":"PostalAddress","addressLocality":"Lahore","addressCountry":"PK"},
+ "email":"mailto:faizan.ahmad8771@gmail.com",
+ "knowsAbout":["Podcast editing","Short-form video","Colour grading","Captions","Videography","Photography"],
+ "sameAs":["https://www.linkedin.com/in/faizan-video-editor/","https://www.behance.net/faizan-ahmad","https://x.com/FaizanAhmadVid"]}
+</script>
+<style>
+/* Layout: one long night drive. Pinned cinematic chapters, a timecode that follows your scroll. */
+:root{
+  --ink:#0b0612; --dusk:#2a0f3d; --heat:#ff3d7f; --sun:#ffb23e; --sea:#2fd6c9; --paper:#fff4ec; --mute:#c4b3ce;
+  --line:rgba(255,244,236,.14);
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+  --body:"Inter Tight",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video,canvas,svg{display:block;max-width:100%}
+.gut{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (min-width:900px){.gut{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.9;margin:0;text-wrap:balance;letter-spacing:.005em}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--paper);color:var(--ink);padding:10px 14px;border-radius:8px;font-family:var(--mono);font-size:12px}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
+
+/* film grain (desktop only; costs battery on phones) */
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .6s steps(4) infinite}}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* ---------- top bar + timecode ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:16px;mix-blend-mode:difference}
+.bar .mark{font-family:var(--display);font-size:22px;letter-spacing:.04em;text-decoration:none}
+.bar nav{display:flex;gap:22px;align-items:center}
+.bar nav a,.menu-btn{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.menu-btn{display:none;background:none;border:0;color:var(--paper);padding:10px 0;min-height:44px;cursor:pointer}
+.mnav{position:fixed;inset:0;z-index:96;background:rgba(11,6,18,.97);display:grid;align-content:center;gap:10px;padding-top:env(safe-area-inset-top,0px)}
+.mnav a{font-family:var(--display);font-size:clamp(40px,12vw,72px);text-transform:uppercase;text-decoration:none;line-height:1}
+.mnav a:hover{color:var(--heat)}
+.mnav .btn{justify-self:start;margin-top:20px;font-family:var(--mono);font-size:12px}
+.mclose{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:max(20px,env(safe-area-inset-right,0px))}
+.tc{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:50;
+  font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:10px;mix-blend-mode:difference;pointer-events:none}
+.tc i{width:9px;height:9px;border-radius:50%;background:#ff2d2d;animation:rec 1.2s infinite}
+@keyframes rec{50%{opacity:.15}}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:51;transition:opacity .3s}
+
+/* ---------- media fallback (shows until your video loads) ---------- */
+.media{position:absolute;inset:0;overflow:hidden;background:var(--dusk)}
+.media video,.media img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media .fb{position:absolute;inset:-10%;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.12) translate(-3%,2%)}}
+.fb.a{background:radial-gradient(60% 50% at 50% 62%,var(--sun) 0%,#ff6a3d 28%,transparent 60%),linear-gradient(180deg,#140726 0%,#5b1460 45%,#ff3d7f 70%,#2a0f3d 71%,#0b0612 100%)}
+.fb.b{background:radial-gradient(70% 60% at 20% 30%,var(--sea),transparent 60%),radial-gradient(60% 60% at 85% 80%,var(--heat),transparent 60%),#14061f}
+.fb.c{background:conic-gradient(from 200deg at 60% 40%,#ffb23e,#ff3d7f,#2a0f3d,#2fd6c9,#ffb23e)}
+.fb.d{background:radial-gradient(50% 40% at 70% 30%,#fff4ec,transparent 70%),linear-gradient(160deg,#2fd6c9,#2a0f3d 60%,#0b0612)}
+.fb.e{background:linear-gradient(200deg,#ff3d7f,#ffb23e 40%,#2a0f3d 80%)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden}
+.hero .media{z-index:0}
+.hero svg.mask{position:absolute;inset:0;width:100%;height:100%;z-index:2;will-change:transform}
+.motion .hero .after{opacity:0}
+html:not(.motion) .hero svg.mask{display:none}
+.hero .after{position:absolute;inset:0;z-index:3;display:grid;align-content:end;gap:18px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 80px);
+  background:linear-gradient(0deg,rgba(11,6,18,.9),rgba(11,6,18,.25) 60%,transparent)}
+.hero .after h1{font-size:clamp(52px,12vw,200px)}
+.hero .after h1 span{color:var(--heat)}
+.hero .after p{max-width:52ch;color:var(--paper);opacity:.9;margin:0}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hint{position:absolute;z-index:4;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);transform:translateX(-50%);color:var(--paper);white-space:nowrap}
+html:not(.motion) .hint{display:none}
+
+/* ---------- statement ---------- */
+.statement{padding-block:20vh 12vh}
+.statement p{font-family:var(--display);text-transform:uppercase;font-size:clamp(32px,6vw,92px);line-height:1;margin:0;max-width:17ch}
+.motion .statement .w{opacity:.18;transition:opacity .2s}
+.statement em{font-style:normal;color:var(--sun)}
+
+/* ---------- proof numbers ---------- */
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);padding-inline:0}
+.proof div{background:var(--ink);padding:28px 20px;display:grid;gap:8px;align-content:start}
+.proof b{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1;color:var(--paper);white-space:nowrap}
+.proof span{color:var(--mute);font-size:14px;max-width:28ch}
+.logos{display:flex;flex-wrap:wrap;gap:10px 28px;padding-block:36px 14vh;align-items:center;margin:0}
+.logos li{list-style:none;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);opacity:.75}
+
+/* ---------- scrub ---------- */
+.scrub{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--ink)}
+.scrub canvas{position:absolute;inset:0;width:100%;height:100%}
+.scrub .stages{position:absolute;inset:0;display:grid;align-content:center;padding-block:10vh}
+.scrub .stage{grid-area:1/1;display:grid;gap:10px;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .45s}
+.scrub .stage.on{opacity:1;transform:none}
+html:not(.motion) .scrub{height:auto;background:linear-gradient(180deg,#140726,#5b1460 60%,#2a0f3d)}
+html:not(.motion) .scrub canvas{display:none}
+html:not(.motion) .scrub .stages{position:relative;gap:48px;padding-block:12vh}
+html:not(.motion) .scrub .stage{grid-area:auto;opacity:1;transform:none}
+.scrub .stage h2{font-size:clamp(56px,13vw,220px);text-shadow:0 8px 50px rgba(0,0,0,.45)}
+.scrub .stage p{margin:0;max-width:44ch;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.scrub .bar2{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,244,236,.15)}
+.scrub .bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--heat),var(--sun))}
+html:not(.motion) .scrub .bar2{display:none}
+/* ---------- section heads ---------- */
+.shead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-block:16vh 6vh}
+.shead h2{font-size:clamp(46px,8.5vw,140px)}
+.shead h2 span{color:var(--sea)}
+.shead p{max-width:46ch;margin:0;color:var(--mute)}
+
+/* ---------- chapters ---------- */
+.chapter{position:relative;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
+.chapter .frame{position:relative;width:100%;height:100%;cursor:pointer}
+.motion .chapter .frame{clip-path:inset(12% 10% 12% 10% round 18px)}
+.chapter .copy{position:absolute;z-index:2;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:18px;
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 64px);pointer-events:none}
+.chapter h3{font-size:clamp(46px,9vw,160px);text-shadow:0 6px 40px rgba(0,0,0,.35);max-width:12ch}
+.chapter .meta{display:grid;gap:6px;text-align:right;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-shadow:0 2px 12px rgba(0,0,0,.6);max-width:44ch}
+.chapter .meta b{color:var(--sun);font-weight:600}
+.chapter .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,6,18,.8),transparent 60%);z-index:1}
+.chapter .num{position:absolute;top:calc(env(safe-area-inset-top,0px) + 76px);z-index:2;font-family:var(--mono);font-size:12px;letter-spacing:.14em}
+
+/* ---------- case studies ---------- */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;padding-bottom:12vh}
+.case{border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:14px;align-content:start;background:linear-gradient(180deg,rgba(42,15,61,.45),transparent)}
+.case h3{font-size:clamp(30px,3vw,40px)}
+.case dl{margin:0;display:grid;gap:10px}
+.case dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
+.case dd{margin:0;color:var(--paper);opacity:.9;font-size:15px}
+.case .links{display:flex;flex-wrap:wrap;gap:10px}
+.todo{display:inline-block;border:1px dashed var(--sun);color:var(--sun);border-radius:10px;padding:8px 12px;font-family:var(--mono);font-size:12px;line-height:1.4}
+
+/* ---------- reels strip ---------- */
+.reels{position:relative;overflow:hidden}
+.track{display:flex;gap:22px;width:max-content;padding-bottom:14vh}
+.reel{position:relative;width:clamp(220px,22vw,320px);aspect-ratio:9/16;max-width:72vw;border-radius:14px;overflow:hidden;cursor:pointer;flex:none;transition:transform .5s cubic-bezier(.2,.8,.2,1);border:0;padding:0;color:inherit;font:inherit;text-align:left;background:var(--dusk)}
+@media (hover:hover){.reel:hover{transform:translateY(-10px) rotate(-1deg)}}
+.reel .cap{position:absolute;z-index:2;inset:auto 0 0 0;padding:16px;background:linear-gradient(0deg,rgba(11,6,18,.9),transparent);display:grid;gap:4px}
+.reel .cap strong{font-family:var(--display);font-size:26px;font-weight:400;text-transform:uppercase;line-height:1}
+.reel .cap span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute)}
+html:not(.motion) .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+html:not(.motion) .reel{scroll-snap-align:start}
+
+/* ---------- niches ---------- */
+.niches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin-bottom:12vh}
+.niche{background:var(--ink);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:10px;align-content:start;min-width:0}
+.niche .n{font-family:var(--mono);font-size:11px;color:var(--heat);letter-spacing:.14em}
+.niche h3{font-size:30px}
+.niche p{margin:0;color:var(--mute);font-size:15px}
+.niche .who{font-family:var(--mono);font-size:12px;color:var(--paper);opacity:.88;letter-spacing:.02em}
+.niche .who b{color:var(--sun);font-weight:600}
+
+/* ---------- craft / tools ---------- */
+.craft{padding-block:12vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px 28px;border-top:1px solid var(--line)}
+.craft div{display:grid;gap:10px;align-content:start;min-width:0}
+.craft h3{font-size:44px;color:var(--paper)}
+.craft p{margin:0;color:var(--mute);max-width:38ch}
+.ruler{height:28px;margin-top:4px;background:repeating-linear-gradient(90deg,var(--mute) 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,var(--paper) 0 1px,transparent 1px 60px);
+  background-size:auto 10px,auto 22px;background-repeat:repeat-x;background-position:bottom;opacity:.35}
+.tools{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:12vh;margin:0}
+.tools li{list-style:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.tools li b{color:var(--sea);font-weight:600}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s;padding:0;margin:0 0 12vh}
+.steps li{list-style:none;border-top:2px solid var(--heat);padding-top:18px;display:grid;gap:8px;counter-increment:s;align-content:start}
+.steps li::before{content:"0" counter(s);font-family:var(--mono);font-size:12px;color:var(--heat);letter-spacing:.14em}
+.steps h3{font-size:30px}
+.steps p{margin:0;color:var(--mute)}
+
+/* ---------- rates ---------- */
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}
+.plan{border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;gap:12px;align-content:start}
+.plan.hot{border-color:var(--heat);box-shadow:0 0 0 1px var(--heat) inset}
+.plan h3{font-size:36px}
+.plan .price{font-family:var(--display);font-size:56px;line-height:1}
+.plan .price small{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.1em}
+.plan .pk{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.plan ul{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
+.rate-notes{display:flex;flex-wrap:wrap;gap:10px 28px;padding-block:28px 12vh;color:var(--mute);font-size:15px}
+.rate-notes b{color:var(--paper)}
+
+/* ---------- testimonials ---------- */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px;padding-bottom:12vh}
+.quote{margin:0;border-left:3px solid var(--sun);padding:6px 0 6px 20px;display:grid;gap:12px}
+.quote p{margin:0;font-size:20px;line-height:1.4}
+.quote footer{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+
+/* ---------- about + faq ---------- */
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:40px;padding-bottom:12vh}
+.about p{margin:0 0 14px;max-width:60ch;color:var(--paper);opacity:.92}
+.about ul{margin:0;padding-left:18px;color:var(--mute);display:grid;gap:8px}
+.faq{display:grid;border-top:1px solid var(--line);margin-bottom:12vh}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-family:var(--display);text-transform:uppercase;font-size:clamp(22px,2.6vw,32px);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--heat)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:12px 0 0;color:var(--mute);max-width:70ch}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding-block:22px}
+.marquee .row{display:flex;gap:56px;width:max-content;animation:mq 40s linear infinite;font-family:var(--display);font-size:clamp(34px,5vw,64px);text-transform:uppercase;color:transparent;-webkit-text-stroke:1px var(--paper)}
+.marquee .row span:nth-child(3n){color:var(--heat);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- contact ---------- */
+.contact{position:relative;padding-block:18vh calc(env(safe-area-inset-bottom,0px) + 90px);overflow:hidden}
+.contact::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:110%;background:radial-gradient(50% 50% at 50% 100%,var(--sun),var(--heat) 35%,transparent 70%);opacity:.5;z-index:0;pointer-events:none}
+.contact>*{position:relative;z-index:1}
+.contact h2{font-size:clamp(60px,14vw,240px)}
+.contact .lead{max-width:52ch;margin:18px 0 0;font-size:18px}
+.brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-top:40px;max-width:980px;background:rgba(11,6,18,.75);border:1px solid var(--line);border-radius:18px;padding:22px}
+.brief label{display:grid;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.brief input,.brief select,.brief textarea{font:16px var(--body);color:var(--paper);background:rgba(255,244,236,.06);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%}
+.brief select option{color:#111}
+.brief .wide{grid-column:1/-1}
+.brief textarea{min-height:96px;resize:vertical}
+.brief .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.contact .mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:34px}
+.contact .addr{font-family:var(--mono);font-size:clamp(15px,2.2vw,24px);user-select:all;word-break:break-all}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:var(--paper);color:var(--ink);border:0;border-radius:999px;padding:13px 20px;cursor:pointer;text-decoration:none;min-height:44px}
+.btn.hot{background:var(--heat);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px var(--paper)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:14vh}
+
+/* ---------- player ---------- */
+
+/* ---------- all videos (Behance catalogue) ---------- */
+.catalogue{padding-bottom:12vh}
+.vfilters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:20;padding-block:12px;background:linear-gradient(var(--ink) 72%,transparent)}
+.vchip{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:0;border-radius:999px;padding:11px 16px;min-height:44px;cursor:pointer;background:transparent;box-shadow:inset 0 0 0 1px rgba(255,244,236,.18);color:var(--paper);transition:.25s}
+.vchip sup{color:var(--mute);margin-left:4px;font-size:10px}
+.vchip[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:none}
+.vchip[aria-pressed="true"] sup{color:var(--dusk)}
+.vgrid{columns:4 260px;column-gap:18px}
+@media (max-width:700px){.vfilters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.vchip{flex:none}}
+.vgroup{margin-bottom:48px}.vgroup>h3{margin:0 0 16px;font-size:13px;color:var(--heat)}
+.vc{position:relative;display:block;width:100%;border:0;padding:0;margin:0 0 18px;background:#140a1f;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;aspect-ratio:16/9;isolation:isolate;break-inside:avoid;color:var(--paper);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;animation:vrise .6s both}
+.vc.v{aspect-ratio:9/16}
+.vc img,.vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.vc video{opacity:0}.vc.playing video{opacity:1}
+.vc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,6,18,.92),rgba(11,6,18,.2) 45%,transparent 70%);z-index:1}
+.vc .info{position:absolute;z-index:2;inset:auto 0 0 0;padding:16px;display:grid;gap:4px}
+.vc .info strong{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.1vw,30px);text-transform:uppercase;line-height:1}
+.vc .info span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.vc .dur{position:absolute;z-index:2;top:12px;right:12px;font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums;background:rgba(11,6,18,.72);padding:4px 8px;border-radius:6px}
+.vc .cat{position:absolute;z-index:2;top:12px;left:12px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--heat);color:var(--ink)}
+.vc .play{position:absolute;z-index:2;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,244,236,.92);display:grid;place-items:center;opacity:0;transform:scale(.8);transition:.35s}
+.vc .play::before{content:"";border-left:16px solid var(--ink);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+@keyframes vrise{from{opacity:0;transform:translateY(20px)}}
+@media (hover:hover){.vc:hover{transform:translateY(-6px);box-shadow:0 24px 60px -20px rgba(255,61,127,.45)}.vc:hover img,.vc:hover video{transform:scale(1.05)}.vc:hover .play{opacity:1;transform:none}}
+.track .vc{width:clamp(220px,22vw,320px);max-width:72vw;flex:none;margin:0;animation:none}
+/* lightbox for full-quality Behance (Adobe) player */
+.lb{position:fixed;inset:0;z-index:96;background:rgba(11,6,18,.97);display:grid;grid-template-rows:auto 1fr auto;gap:12px;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+.lb-top,.lb-bot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lb-top h3{font-size:clamp(28px,4vw,48px)}
+.lb-stage{display:grid;place-items:center;min-height:0}
+.lb-box{position:relative;background:#000;border-radius:10px;overflow:hidden}
+.lb-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player{position:fixed;inset:0;z-index:95;background:rgba(11,6,18,.97);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.player video{max-width:100%;max-height:82vh;border-radius:10px;background:#000}
+.player .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:max(16px,env(safe-area-inset-right,0px))}
+.player .empty{text-align:center;display:grid;gap:14px;max-width:46ch;justify-items:center}
+.player .empty h3{font-size:clamp(36px,7vw,56px)}
+
+@media (max-width:860px){.bar nav{display:none}.menu-btn{display:block}.chapter .meta{text-align:left}.motion .chapter .frame{clip-path:inset(8% 5% 8% 5% round 14px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero .after{opacity:1}.hero svg.mask{display:none}.statement .w{opacity:1}.chapter .frame{clip-path:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar gut">
+  <a class="mark" href="#top" aria-label="Faizan Ahmad, back to top">FAIZAN</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a><a href="#catalogue">All videos</a><a href="#reels">Reels</a><a href="#niches">Niches</a><a href="#process">Process</a><a href="#rates">Rates</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+</header>
+<nav class="mnav gut" id="mnav" aria-label="Mobile" hidden>
+  <button class="btn ghost mclose" id="menuClose" type="button">Close</button>
+  <a href="#work">Work</a><a href="#catalogue">All videos</a><a href="#reels">Reels</a><a href="#niches">Niches</a><a href="#process">Process</a><a href="#rates">Rates</a><a href="#about">About</a><a href="#contact">Contact</a>
+  <a class="btn hot" href="#contact">Start a project</a>
+</nav>
+<div class="tc" aria-hidden="true"><i></i><span id="tc">00:00:00:00</span></div>
+<a class="btn hot fab" href="#contact" id="fab">Start a project</a>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top" aria-label="Intro">
+  <div class="media"></div>
+  <svg class="mask" id="mask" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><mask id="m"><rect class="mr" width="1600" height="900" fill="#fff"/>
+      <text id="maskText" x="800" y="560" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="400" fill="#000">FAIZAN</text></mask></defs>
+    <rect class="mr" width="1600" height="900" fill="#0b0612" mask="url(#m)"/>
+  </svg>
+  <div class="after gut">
+    <span class="label">Podcast &amp; video editor · Videographer · Photographer · Lahore → worldwide</span>
+    <h1>Every frame<br><span>earns</span> its place</h1>
+    <p>I'm Faizan Ahmad (STRKE). Podcasts, talking-head reels, brand films and documentaries for creators, doctors, brokers, restaurants and AI leaders. Cut for retention, graded for mood, mixed so it lands. First cut in 2 days.</p>
+    <div class="ctas"><a class="btn hot" href="#contact">Start a project</a><a class="btn ghost" href="#work">See the work</a></div>
+  </div>
+  <span class="hint label">Scroll to roll</span>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement gut" aria-label="Statement">
+  <p id="say">Four years of <em>podcasts.</em> Reels for brokers in Dubai, doctors in Gujranwala and an AI podcast out of Singapore. Hooks in the first second. Captions that read on mute. Colour that feels like a place.</p>
+</section>
+
+<!-- PROOF (every number is from Faizan's CV) -->
+<section aria-label="Track record">
+  <div class="proof">
+    <div><b>4+ yrs</b><span>editing podcasts, long-form and clips</span></div>
+    <div><b>2 days</b><span>to first cut on a typical project</span></div>
+    <div><b>100+</b><span>university events a month covered at UCP (photo + video)</span></div>
+    <div><b>70+ · 40+ · 4</b><span>testimonials, reels and highlight films for Indus Conclave 2025</span></div>
+    <div><b>1 TB+</b><span>media archive organised and managed</span></div>
+  </div>
+  <!-- TODO: get each client's OK before naming them publicly; delete any who say no -->
+  <ul class="logos gut" aria-label="Clients and organisations">
+    <li>Amplify Potential / Addo AI</li><li>Noon personal branding</li><li>University of Central Punjab</li><li>FAST NUCES</li><li>Dunya Foundation</li><li>UN Women (coverage)</li><li>Second Cup</li><li>Zero Degree</li><li>Askolay</li><li>Mall of Hafizabad</li><li>Amanah Mall</li><li>Master Biryani</li><li>YDC</li><li>Taakra</li>
+  </ul>
+</section>
+
+<!-- SCRUB: scroll plays videos/scrub.mp4 frame by frame -->
+<section class="scrub" id="scrub" aria-label="How I work, in four steps">
+  <canvas id="scrubc" aria-hidden="true"></canvas>
+  <div class="stages gut">
+    <div class="stage"><span class="label">Step 1 · Raw</span><h2>Hours of footage</h2><p>Cards and Drive folders pulled in, synced and transcribed with Whisper. Every take logged.</p></div>
+    <div class="stage"><span class="label">Step 2 · Cut</span><h2>One clear story</h2><p>The hook up front, the dead air gone, the best line last. B-roll timed to the words.</p></div>
+    <div class="stage"><span class="label">Step 3 · Grade</span><h2>A look that fits</h2><p>S-Log3 and DJI 10-bit brought to Rec.709, skin kept true, a look per client.</p></div>
+    <div class="stage"><span class="label">Step 4 · Deliver</span><h2>Ready to post</h2><p>Captions checked word by word, loudness matched, every aspect ratio the platform wants.</p></div>
+  </div>
+  <div class="bar2"><i id="scrubbar"></i></div>
+</section>
+
+<!-- CHAPTERS (featured work)
+     data-preview = short muted loop in videos/ (5-15 s, 720p, no audio, under ~8 MB)
+     data-full    = YouTube/Instagram/Drive link, a local mp4, "#section" to jump, or "" = "full cut on request" card -->
+<div id="work">
+  <div class="shead gut"><h2>Selected <span>work</span></h2><p>Real client projects. Click a chapter to watch it, or to ask for the full cut.</p></div>
+
+  <section class="chapter" data-project="Hyundai GRW" data-title="Hyundai GRW" data-preview="" data-full="" data-fb="b">
+    <div class="frame" tabindex="0" role="button" aria-label="Watch Hyundai GRW"><div class="media"></div><div class="shade"></div></div>
+    <span class="num label gut">Chapter 01 / 06</span>
+    <div class="copy gut"><h3>Hyundai GRW</h3><div class="meta"><span>Hyundai · automotive commercial</span><span>Featured on Behance</span><b>Watch the full film</b></div></div>
+  </section>
+
+  <section class="chapter" data-title="AI Across Borders" data-preview="videos/ai-across-borders.mp4" data-full="https://www.youtube.com/channel/UC8HKpgUh9h-KnfXcMsttxGA" data-fb="d">
+    <div class="frame" tabindex="0" role="button" aria-label="Watch AI Across Borders on YouTube (opens a new tab)"><div class="media"></div><div class="shade"></div></div>
+    <span class="num label gut">Chapter 02 / 06</span>
+    <div class="copy gut"><h3>AI Across Borders</h3><div class="meta"><span>Dr. Ayesha Khanna · Amplify Potential (Addo AI)</span><span>Podcast edit · Social clips · Chapters &amp; descriptions</span><b>Apr 2026 – present · 16:9 + 9:16</b></div></div>
+  </section>
+
+  <section class="chapter" data-project="Al Saeed" data-title="Al Saeed" data-preview="" data-full="" data-fb="e">
+    <div class="frame" tabindex="0" role="button" aria-label="Watch Al Saeed"><div class="media"></div><div class="shade"></div></div>
+    <span class="num label gut">Chapter 03 / 06</span>
+    <div class="copy gut"><h3>Al Saeed</h3><div class="meta"><span>Al Saeed · commercial</span><span>Featured on Behance</span><b>Watch the full film</b></div></div>
+  </section>
+
+  <section class="chapter" data-title="Personal-brand reels" data-preview="videos/noon-reels.mp4" data-full="#reels" data-fb="e">
+    <div class="frame" tabindex="0" role="button" aria-label="Jump to the personal-brand reels"><div class="media"></div><div class="shade"></div></div>
+    <span class="num label gut">Chapter 04 / 06</span>
+    <div class="copy gut"><h3>Personal-brand reels</h3><div class="meta"><span>Noon clients: Louise, Jack Milne, David, Kane Baron, Ash Morris, Pavan, Sara Giardina</span><span>Talking-head edit · Captions · Grade · B-roll</span><b>9:16 · a distinct style per client</b></div></div>
+  </section>
+
+
+  <section class="chapter" data-title="Indus Conclave 2025" data-preview="videos/indus-conclave.mp4" data-full="" data-fb="b">
+    <div class="frame" tabindex="0" role="button" aria-label="Indus Conclave 2025: full cut on request"><div class="media"></div><div class="shade"></div></div>
+    <span class="num label gut">Chapter 05 / 06</span>
+    <div class="copy gut"><h3>Indus Conclave 2025</h3><div class="meta"><span>University of Central Punjab</span><span>Shoot + edit · 70+ testimonials · 40+ reels</span><b>4 highlight films</b></div></div>
+  </section>
+
+  <section class="chapter" data-project="Master" data-title="Master tour films" data-preview="" data-full="" data-fb="a">
+    <div class="frame" tabindex="0" role="button" aria-label="Watch Master tour films"><div class="media"></div><div class="shade"></div></div>
+    <span class="num label gut">Chapter 06 / 06</span>
+    <div class="copy gut"><h3>Master tour films</h3><div class="meta"><span>Master · tour films</span><span>Featured on Behance</span><b>Watch the full film</b></div></div>
+  </section>
+
+
+</div>
+
+<!-- CASE STUDIES: client & goal / given / what I did / result. Real facts only; results are TODO where no number is known. -->
+<section class="gut" id="cases" aria-labelledby="cases-h">
+  <div class="shead"><h2 id="cases-h">Case <span>studies</span></h2><p>The brief, what I was given, what I did and what came out.</p></div>
+  <div class="cases">
+    <article class="case">
+      <span class="label">Podcast · AI / tech</span><h3>AI Across Borders</h3>
+      <dl>
+        <dt>Client &amp; goal</dt><dd>Dr. Ayesha Khanna, AI expert and author, via Amplify Potential (Addo AI): a regular video podcast plus Instagram Reels.</dd>
+        <dt>Given</dt><dd>Raw episode recordings and transcripts.</dd>
+        <dt>What I did</dt><dd>Full episode edits end to end, social clips, YouTube chapters, descriptions and captions for every release.</dd>
+        <dt>Result</dt><dd>Published on the AI Across Borders YouTube channel since April 2026. <span class="todo">TODO: add a real view or subscriber figure if you have one</span></dd>
+      </dl>
+      <div class="links"><a class="btn ghost" href="https://www.youtube.com/channel/UC8HKpgUh9h-KnfXcMsttxGA" target="_blank" rel="noopener">YouTube channel</a><a class="btn ghost" href="https://drive.google.com/file/d/1_pDJr_nF5ITBw8x_nAGgWn7YeBTjsuGj/view?usp=sharing" target="_blank" rel="noopener">Podcast trailer</a><a class="btn ghost" href="https://www.instagram.com/ayeshakhanna/" target="_blank" rel="noopener">Reels</a></div>
+    </article>
+    <article class="case">
+      <span class="label">Personal brand · Travel</span><h3>Louise · Thailand reel</h3>
+      <dl>
+        <dt>Client &amp; goal</dt><dd>Louise (Noon personal branding): travel, villa and investor-angle talking-head reels.</dd>
+        <dt>Given</dt><dd>A single talking-head take and her B-roll library.</dd>
+        <dt>What I did</dt><dd>Cut silences only (no speech lost), 24 B-roll shots timed to her words, 89 simple 2–3 word captions, grade on an adjustment layer, compressed voice, music fade-in.</dd>
+        <dt>Result</dt><dd>1080×1920, 64 s, −13.8 LUFS, matched to her other November reels.</dd>
+      </dl>
+    </article>
+    <article class="case">
+      <span class="label">Retail · Real estate</span><h3>Mall of Hafizabad</h3>
+      <dl>
+        <dt>Client &amp; goal</dt><dd>A mall launch package: six vertical reels selling the shops, the brands and possession day.</dd>
+        <dt>Given</dt><dd>Presenter footage and brand-outlet B-roll.</dd>
+        <dt>What I did</dt><dd>Six reels with brand B-roll matched to every mention (Nishat, Bareeze, Limelight, Maria B…), name cards, phone-number footers and a "Possession Day" kinetic title.</dd>
+        <dt>Result</dt><dd><span class="todo">TODO: add the outcome (leads, views) once the client shares it</span></dd>
+      </dl>
+    </article>
+    <article class="case">
+      <span class="label">Events · Education</span><h3>Indus Conclave 2025</h3>
+      <dl>
+        <dt>Client &amp; goal</dt><dd>University of Central Punjab: full coverage of a flagship conference.</dd>
+        <dt>Given</dt><dd>A live event, shot by me and the media team.</dd>
+        <dt>What I did</dt><dd>Shot and edited 70+ testimonials, 40+ reels and 4 highlight films for Instagram, Facebook and LinkedIn.</dd>
+        <dt>Result</dt><dd>Recommended by the Provost for outstanding contribution.</dd>
+      </dl>
+    </article>
+    <article class="case">
+      <span class="label">Brand · Retail</span><h3>CBH shoes</h3>
+      <dl>
+        <dt>Client &amp; goal</dt><dd>A shoe business (via Talha): factory, packing and customer stories for social.</dd>
+        <dt>Given</dt><dd>Shop, racks, factory and customer footage.</dd>
+        <dt>What I did</dt><dd>Customer reels (Qaiser, Rahim, Rafey 1 &amp; 2), each delivered with and without text, plus Factory and Order Packing films and a graded Customer cut.</dd>
+        <dt>Result</dt><dd><span class="todo">TODO: add the outcome if known</span></dd>
+      </dl>
+    </article>
+    <article class="case">
+      <span class="label">Healthcare</span><h3>Dr. Hamza Sarwar</h3>
+      <dl>
+        <dt>Client &amp; goal</dt><dd>Consultant Urologist, Chattha Hospital Gujranwala: patient-education videos.</dd>
+        <dt>Given</dt><dd>His script and talking-head footage.</dd>
+        <dt>What I did</dt><dd>Edit, B-roll and captions held at one fixed height, using his exact script wording and spellings.</dd>
+        <dt>Result</dt><dd><span class="todo">TODO: add the outcome if known</span></dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- REELS. data-full: Instagram/YouTube post link or videos/xxx.mp4. TODO: add a direct post link for each reel (with the client's OK) -->
+<section class="reels" id="reels" aria-labelledby="reels-h">
+  <div class="shead gut"><h2 id="reels-h">Short <span>form</span><br>long reach</h2><span class="label">9:16 · plays while on screen · tap to open</span></div>
+  <div class="track gut" id="track">
+    <button class="reel" type="button" data-title="Thailand talking head" data-preview="videos/reel-louise.mp4" data-full="" data-fb="a"><span class="media"></span><span class="cap"><strong>Thailand talking head</strong><span>Louise · Travel / investor · 1:04</span></span></button>
+    <button class="reel" type="button" data-title="Clients I'll happily turn away" data-preview="videos/reel-jack.mp4" data-full="" data-fb="d"><span class="media"></span><span class="cap"><strong>Clients I'll happily turn away</strong><span>Jack Milne · Dubai real estate</span></span></button>
+    <button class="reel" type="button" data-title="Follow me around BKK" data-preview="videos/reel-sara.mp4" data-full="https://www.instagram.com/p/DfpUvZAjU8Q/?img_index=5" data-fb="b"><span class="media"></span><span class="cap"><strong>Follow me around BKK</strong><span>Sara Giardina · Fitness (slide 5)</span></span></button>
+    <button class="reel" type="button" data-title="Kane Baron" data-preview="videos/reel-kane.mp4" data-full="https://www.instagram.com/thekanebaron" data-fb="c"><span class="media"></span><span class="cap"><strong>Kane Baron</strong><span>Personal brand · Talking head</span></span></button>
+    <button class="reel" type="button" data-title="Ash Morris" data-preview="videos/reel-ash.mp4" data-full="https://www.instagram.com/ashhmorris" data-fb="e"><span class="media"></span><span class="cap"><strong>Ash Morris</strong><span>Personal brand · Talking head</span></span></button>
+    <button class="reel" type="button" data-title="AI explainers" data-preview="videos/reel-ayesha.mp4" data-full="https://www.instagram.com/ayeshakhanna/" data-fb="d"><span class="media"></span><span class="cap"><strong>AI explainers</strong><span>Dr. Ayesha Khanna · AI / tech</span></span></button>
+    <button class="reel" type="button" data-title="Possession day" data-preview="videos/reel-moh.mp4" data-full="" data-fb="a"><span class="media"></span><span class="cap"><strong>Possession day</strong><span>Mall of Hafizabad · Retail</span></span></button>
+    <button class="reel" type="button" data-title="Tedhi Biryani" data-preview="videos/reel-biryani.mp4" data-full="" data-fb="e"><span class="media"></span><span class="cap"><strong>Tedhi Biryani</strong><span>Master Biryani · Food</span></span></button>
+    <button class="reel" type="button" data-title="Rafey" data-preview="videos/reel-cbh.mp4" data-full="" data-fb="c"><span class="media"></span><span class="cap"><strong>Rafey</strong><span>CBH shoes · Customer story</span></span></button>
+    <button class="reel" type="button" data-title="Patient education" data-preview="videos/reel-hamza.mp4" data-full="" data-fb="b"><span class="media"></span><span class="cap"><strong>Patient education</strong><span>Dr. Hamza Sarwar · Healthcare</span></span></button>
+  </div>
+</section>
+
+<!-- NICHES: every niche here is backed by real work -->
+<section class="catalogue gut" id="catalogue" aria-labelledby="cat-h">
+  <div class="shead"><h2 id="cat-h">All <span>videos</span></h2><p id="cat-sub">Every video from my Behance, grouped by niche. Hover or tap a card to watch in full.</p></div>
+  <div class="vfilters" id="vfilters" role="group" aria-label="Filter videos by niche"></div>
+  <div class="vgrid" id="vgrid" aria-live="polite"><noscript><p>Turn on JavaScript to browse the videos, or <a href="https://www.behance.net/faizan-ahmad">see them on Behance</a>.</p></noscript></div>
+</section>
+
+<section class="gut" id="niches" aria-labelledby="niches-h">
+  <div class="shead"><h2 id="niches-h">Every <span>niche</span><br>I cut</h2><p>All of it on one page. Each niche is backed by real client work.</p></div>
+  <div class="niches">
+    <article class="niche"><span class="n">01</span><h3>Podcast editing</h3><p>Multicam episodes, audio clean-up, chapters, descriptions and a clip pack from every recording.</p><span class="who"><b>Clients:</b> AI Across Borders (Dr. Ayesha Khanna) · freelance podcasts 2024–25</span></article>
+    <article class="niche"><span class="n">02</span><h3>Talking-head &amp; personal-brand reels</h3><p>Hook-first short-form for founders, coaches and experts, with a distinct style per client.</p><span class="who"><b>Clients:</b> Louise · Jack Milne · David · Kane Baron · Ash Morris · Pavan · Sara Giardina · Ben · Bilal · Amrita</span></article>
+    <article class="niche"><span class="n">03</span><h3>Real estate (Dubai)</h3><p>Broker reels that sell trust: minimal, slick, jazz-cool, 90 seconds max.</p><span class="who"><b>Clients:</b> Jack Milne (Emaar Beachfront) · Pavan · Louise (villas / investors) · Universal Holding CEO video</span></article>
+    <article class="niche"><span class="n">04</span><h3>Restaurants &amp; food</h3><p>Making-to-serving reels, sizzle shots on the beat, logo in the corner, no dead end-cards.</p><span class="who"><b>Clients:</b> Master Biryani (Jugni) · Second Cup · Talha's restaurant reels · YDC café</span></article>
+    <article class="niche"><span class="n">05</span><h3>Malls &amp; retail brands</h3><p>Launch packages, brand-outlet B-roll, drone footage and offer-driven reels.</p><span class="who"><b>Clients:</b> Mall of Hafizabad · Amanah Mall (Z by Amanah) · CBH shoes · Zero Degree</span></article>
+    <article class="niche"><span class="n">06</span><h3>Doctors &amp; healthcare</h3><p>Patient-education videos with exact medical wording and calm, readable captions.</p><span class="who"><b>Clients:</b> Dr. Hamza Sarwar (Consultant Urologist)</span></article>
+    <article class="niche"><span class="n">07</span><h3>AI &amp; tech thought leaders</h3><p>Explainers and podcast clips that make big ideas easy to watch.</p><span class="who"><b>Clients:</b> Dr. Ayesha Khanna · AI Across Borders guests (e.g. Bill Vass)</span></article>
+    <article class="niche"><span class="n">08</span><h3>Events &amp; universities</h3><p>Fast reels, testimonials and highlight films from live events.</p><span class="who"><b>Clients:</b> UCP: Indus Conclave, Taakra, Convocation, Homecoming, Annual Concert, Alumni Qawali Night, Mushaira, FLF · UCP admissions campaign 2025</span></article>
+    <article class="niche"><span class="n">09</span><h3>Documentary</h3><p>Story-led long-form: structure, interviews, archive, grade and mix.</p><span class="who"><b>Clients:</b> FAST NUCES (Manzil-e-Murad, Life at CFD) · Dunya Foundation (The Unseen Hands) · OFF AIR: Inside PEMRA</span></article>
+    <article class="niche"><span class="n">10</span><h3>NGO &amp; public sector</h3><p>Coverage and stories for organisations with a cause.</p><span class="who"><b>Clients:</b> UN Women / UN Day (COY conference photography) · Dunya Foundation</span></article>
+    <article class="niche"><span class="n">11</span><h3>Music &amp; DJ</h3><p>Live stage visuals and music-led edits cut to the beat.</p><span class="who"><b>Clients:</b> DJ XLR8 (live stage visuals)</span></article>
+    <article class="niche"><span class="n">12</span><h3>Lifestyle, travel &amp; fitness</h3><p>Energy cuts with movement, music and texture.</p><span class="who"><b>Clients:</b> Sara Giardina (BKK fight-club clip) · Louise (Thailand) · Usama (skydive, music-only cut)</span></article>
+    <article class="niche"><span class="n">13</span><h3>Brand &amp; campaign content</h3><p>Promos, ads and social campaigns matched to the brand's tone.</p><span class="who"><b>Clients:</b> Askolay · Zero Degree · YDC · The Paint Box · Taakra</span></article>
+    <article class="niche"><span class="n">14</span><h3>Videography &amp; photography</h3><p>On-location shoots in Lahore with the edit in mind; event and portrait photography.</p><span class="who"><b>Clients:</b> Askolay (hybrid shoot + edit) · UCP (official coverage) · UN Women COY</span></article>
+    <article class="niche"><span class="n">15</span><h3>Colour grading</h3><p>S-Log3 to Rec.709 with custom LUTs, DJI 10-bit handled cleanly, grades on adjustment layers.</p><span class="who"><b>Work:</b> David · Louise · Amanah Mall drone footage · Ben (graded carousel stills) · CBH</span></article>
+    <article class="niche"><span class="n">16</span><h3>Captions &amp; kinetic type</h3><p>Word-checked captions in each client's style, plus kinetic typography and titles.</p><span class="who"><b>Work:</b> Louise (2–3 word captions) · Dr. Hamza (fixed-height) · Pavan testimonial (kinetic type) · YDC</span></article>
+    <article class="niche"><span class="n">17</span><h3>AI-assisted workflow</h3><p>Whisper transcripts, scripted batch edits and checks with Claude Code, FFmpeg and Premiere's AI tools. Faster turnaround; a human makes every creative call.</p><span class="who"><b>Used on:</b> every project above</span></article>
+  </div>
+</section>
+
+<!-- CRAFT + TOOLS -->
+<section class="craft gut" aria-label="Craft">
+  <div><span class="label">01 Cut</span><h3>Story first</h3><p>Transcript-driven edits, silence removed, every pause timed so speech breathes without dragging.</p><div class="ruler"></div></div>
+  <div><span class="label">02 Grade</span><h3>Colour</h3><p>S-Log3 to Rec.709, skin tones protected, a look built per client rather than a preset.</p><div class="ruler"></div></div>
+  <div><span class="label">03 Sound</span><h3>Mix</h3><p>Clean, compressed dialogue, loudness matched across a series, music that fades in and holds to the last frame.</p><div class="ruler"></div></div>
+</section>
+<section class="gut" aria-label="Tools">
+  <ul class="tools">
+    <li><b>Edit</b> Premiere Pro</li><li><b>Edit</b> Film Craft</li><li><b>Titles</b> After Effects</li><li><b>Export</b> Media Encoder</li><li><b>Stills</b> Photoshop</li><li><b>Text</b> Hyperframes</li><li><b>AI</b> Whisper</li><li><b>AI</b> Claude Code</li><li><b>AI</b> Premiere AI tools</li><li><b>Pipeline</b> FFmpeg</li><li><b>Setup</b> Ryzen 9 · RTX 3080 Ti · UPS + 100 Mbps</li>
+  </ul>
+</section>
+
+<!-- PROCESS -->
+<section class="gut" id="process" aria-labelledby="process-h">
+  <div class="shead"><h2 id="process-h">How we <span>work</span></h2><p>Simple and predictable, built for remote clients in any time zone.</p></div>
+  <ol class="steps">
+    <li><h3>Brief</h3><p>Send the brief form below or a WhatsApp. Share footage by Drive, Dropbox or WeTransfer, plus any style references.</p></li>
+    <li><h3>Free test edit</h3><p>Not sure yet? I'll cut a short test from your footage before you commit.</p></li>
+    <li><h3>First cut in 2 days</h3><p>A complete first cut on a typical project, with captions, grade and mix already in.</p></li>
+    <li><h3>Revisions</h3><p>Timestamped notes, quick turnarounds. I can work your hours, including US nights.</p></li>
+    <li><h3>Delivery</h3><p>Final masters in every ratio you need (9:16, 1:1, 16:9), with and without text on request.</p></li>
+  </ol>
+</section>
+
+<!-- RATES (Faizan's monthly packages since 17 Nov 2026) -->
+<section class="gut" id="rates" aria-labelledby="rates-h">
+  <div class="shead"><h2 id="rates-h">Packages <span>&amp;</span> rates</h2><p>Monthly retainers for steady content. One-off projects welcome too.</p></div>
+  <div class="rates">
+    <article class="plan"><span class="label">Starter</span><h3>Get consistent</h3><div class="price">$550 <small>/ MONTH</small></div><span class="pk">Pakistan: PKR 50,000 / month</span>
+      <ul><li class="todo">TODO: list what Starter includes (e.g. reels or episodes per month)</li></ul></article>
+    <article class="plan hot"><span class="label">Growth</span><h3>Post more, grow faster</h3><div class="price">$950 <small>/ MONTH</small></div><span class="pk">Pakistan: PKR 85,000 / month</span>
+      <ul><li class="todo">TODO: list what Growth includes</li></ul></article>
+    <article class="plan"><span class="label">Premium</span><h3>Full content engine</h3><div class="price">$1,600 <small>/ MONTH</small></div><span class="pk">Pakistan: PKR 125,000 / month</span>
+      <ul><li class="todo">TODO: list what Premium includes</li></ul></article>
+  </div>
+  <!-- TODO: confirm these per-piece rates are still current (they are from before the Nov 2026 packages) -->
+  <div class="rate-notes"><span><b>Podcast episode</b> from $150</span><span><b>Short clip</b> from $25</span><span><b>Hourly</b> $25 / hour</span><span><b>Also on</b> Upwork</span></div>
+</section>
+
+<!-- TESTIMONIALS: only real words from real clients -->
+<section class="gut" id="kind-words" aria-labelledby="quotes-h">
+  <div class="shead"><h2 id="quotes-h">Kind <span>words</span></h2></div>
+  <div class="quotes">
+    <blockquote class="quote"><p class="todo">TODO: paste Pavan's voice-note testimonial here, word for word (or embed the testimonial reel).</p><footer>Pavan · Real estate, Dubai</footer></blockquote>
+    <blockquote class="quote"><p class="todo">TODO: ask a second client (e.g. Louise, Jack or Dr. Hamza) for one or two sentences.</p><footer>Client name · Niche</footer></blockquote>
+    <blockquote class="quote"><p class="todo">TODO: add a LinkedIn recommendation or the UCP Provost's recommendation, quoted exactly.</p><footer>Name · Role</footer></blockquote>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="gut" id="about" aria-labelledby="about-h">
+  <div class="shead"><h2 id="about-h">About <span>Faizan</span></h2></div>
+  <div class="about">
+    <div>
+      <!-- TODO: add a real portrait: <img src="faizan.jpg" alt="Faizan Ahmad" width="800" height="1000" loading="lazy"> -->
+      <p>I'm Faizan Ahmad, a podcast and video editor, videographer and photographer based in Lahore, Pakistan. Through my studio, STRKE, I work remotely for clients in the US, UK, UAE, Singapore and beyond.</p>
+      <p>I edit the AI Across Borders podcast for Dr. Ayesha Khanna and cut personal-brand reels for Noon's clients. Before that I ran content and event coverage at the University of Central Punjab, shooting and editing for 100+ events a month.</p>
+      <p>I hold a BBA in Marketing from UCP (thesis: social media marketing and brand awareness in SMEs), so I edit for the goal behind the video, not just the timeline.</p>
+    </div>
+    <ul>
+      <li>Podcast Editor, Amplify / AI Across Borders · Apr 2026 – present</li>
+      <li>Video Editor &amp; Videographer (hybrid), Askolay · Jan 2025 – present</li>
+      <li>DVC Assistant, Director Media of Major Societies, UCP · Jan 2025 – Apr 2026</li>
+      <li>Freelance Podcast Editor · Feb 2024 – Dec 2025</li>
+      <li>Freelance Video Editor &amp; Social Media, Zero Degree · Feb 2024 – Dec 2025</li>
+      <li>Freelance Video Editor, Second Cup restaurant reels · Feb 2024 – Dec 2025</li>
+      <li>BBA Marketing, University of Central Punjab · 2021 – 2025</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="gut" id="faq" aria-labelledby="faq-h">
+  <div class="shead"><h2 id="faq-h">Questions</h2></div>
+  <div class="faq">
+    <details><summary>Can you work in my time zone?</summary><p>Yes. I'm in Pakistan (UTC+5) and overlap with UK and UAE working days and US nights, so you can wake up to a new cut.</p></details>
+    <details><summary>How fast is a first cut?</summary><p>About 2 days for a typical reel batch or podcast episode. Rush jobs on request.</p></details>
+    <details><summary>Can I try you before committing?</summary><p>Yes. I'm happy to do a short free test edit from your footage.</p></details>
+    <details><summary>How do I send footage?</summary><p>Google Drive, Dropbox or WeTransfer all work. My connection is a stable 100 Mbps with UPS backup, so large shoots are fine.</p></details>
+    <details><summary>Do you shoot too?</summary><p>Yes, in and around Lahore: videography and photography for brands, events and interviews.</p></details>
+    <details><summary>How do payments work?</summary><p>Monthly retainers or per project, through Upwork or direct transfer.<!-- TODO: confirm payment methods (Payoneer / Wise / bank) --></p></details>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="row" id="mq"></div></div>
+
+<!-- CONTACT: the brief form opens a pre-filled email (no server needed) -->
+<section class="contact gut" id="contact" aria-labelledby="contact-h">
+  <span class="label">Booking new projects · replies within one working day (PKT)</span><!-- TODO: confirm this reply-time promise -->
+  <h2 id="contact-h">Let's cut<br>something</h2>
+  <p class="lead">Tell me about the project. The form opens a ready-to-send email; WhatsApp works too.</p>
+  <form class="brief" id="brief">
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Project type<select name="type"><option>Podcast episodes + clips</option><option>Talking-head / personal-brand reels</option><option>Real estate reels</option><option>Restaurant / food reels</option><option>Brand / retail campaign</option><option>Event coverage</option><option>Documentary</option><option>Shoot (video / photo) in Lahore</option><option>Something else</option></select></label>
+    <label>Videos per month / length<input name="volume" placeholder="e.g. 12 reels, or 4 × 60 min episodes"></label>
+    <label>Deadline<input name="deadline" placeholder="e.g. first batch by the 15th"></label>
+    <label>Budget<select name="budget"><option>Not sure yet</option><option>Under $550 / month</option><option>$550 – $950 / month</option><option>$950 – $1,600 / month</option><option>$1,600+ / month</option><option>One-off project</option></select></label>
+    <label class="wide">Links &amp; notes<textarea name="notes" placeholder="Your channel or Instagram, reference videos, footage size"></textarea></label>
+    <div class="row"><button class="btn hot" type="submit">Send brief</button><a class="btn ghost" href="https://wa.me/923314949161?text=Hi%20Faizan%2C%20I%20saw%20your%20portfolio%20and%20have%20a%20video%20project." target="_blank" rel="noopener">WhatsApp</a></div>
+  </form>
+  <div class="mail">
+    <span class="addr" id="addr">faizan.ahmad8771@gmail.com</span>
+    <button class="btn" id="copy" type="button">Copy email</button>
+  </div>
+  <div class="socials">
+    <a class="btn ghost" href="https://www.linkedin.com/in/faizan-video-editor/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="https://www.behance.net/faizan-ahmad" target="_blank" rel="noopener">Behance</a>
+    <a class="btn ghost" href="https://x.com/FaizanAhmadVid" target="_blank" rel="noopener">X</a>
+    <!-- TODO: add your own Instagram and Upwork profile links:
+    <a class="btn ghost" href="https://www.instagram.com/YOUR_HANDLE" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn ghost" href="https://www.upwork.com/freelancers/YOUR_ID" target="_blank" rel="noopener">Upwork</a> -->
+  </div>
+  <footer class="foot"><span class="label">© 2026 Faizan Ahmad · STRKE · Lahore, Pakistan</span><span class="label">Edited in Premiere Pro &amp; Film Craft</span></footer>
+</section>
+</main>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+  <button class="btn x" id="close" type="button">Close</button>
+  <div id="pbody"></div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <div class="lb-top"><div><span class="label" id="lb-meta"></span><h3 id="lb-title"></h3></div><button class="btn" id="lb-close" type="button">Close</button></div>
+  <div class="lb-stage" id="lb-stage"><div class="lb-box" id="lb-box"></div></div>
+  <div class="lb-bot"><button class="btn ghost" id="lb-prev" type="button">Previous</button><a class="label" id="lb-bh" target="_blank" rel="noopener">Open on Behance</a><button class="btn ghost" id="lb-next" type="button">Next</button></div>
+</div>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script>
+/* ============ SETTINGS ============
+   Work items are edited directly in the HTML above (data-title / data-preview / data-full / data-fb on each .chapter and .reel).
+   Set USE_LOCAL_VIDEOS = true once the preview files are in the videos/ folder.
+   While it is false no local video is requested, so the page shows colour placeholders with zero 404 errors. */
+const USE_LOCAL_VIDEOS = false;
+const HERO = "media/hero.mp4";          // montage built from the Behance commercials
+/* Scroll-scrubbed video. Export with a keyframe on EVERY frame or scrubbing stutters:
+   ffmpeg -i showreel.mp4 -vf scale=1920:-2 -c:v libx264 -g 1 -crf 23 -an -movflags +faststart videos/scrub.mp4 */
+const SCRUB = "media/scrub.mp4";        // 10 s of the Hyundai commercial, all-intra
+const EMAIL = "faizan.ahmad8771@gmail.com";
+const MARQUEE = ["Podcasts","Talking heads","Dubai real estate","Restaurants","Malls","Doctors","AI leaders","Events","Documentary","Music & DJ","Colour","Captions","Videography","Photography"];
+/* Behance catalogue (data.js is generated by portfolio-work/build_media.py) */
+const CATEGORIES = ["Commercials","Creator Reels","Travel & Lifestyle","Brand & Product","Music & Studio"];
+const PLAYER = id => `https://www-ccv.adobe.io/v1/player/ccv/${id}/embed?api_key=behance1&bgcolor=%230b0612`;
+/* ================================== */
+
+addEventListener("DOMContentLoaded", ()=>{
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isLocal = s => !!s && !/^(https?:|#)/.test(s);
+let lenis = null;
+
+// media box: placeholder gradient + muted loop that is only fetched near the viewport and only plays while visible
+function media(el, src, fb, poster, own){
+  el.innerHTML = `<span class="fb ${fb||'a'}"></span>`;
+  if(poster){ const im = new Image(); im.className = "poster"; im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.src = poster; im.onerror = ()=>im.remove(); el.appendChild(im); }
+  if(!src || (isLocal(src) && !USE_LOCAL_VIDEOS && !own)) return;
+  let v = null;
+  new IntersectionObserver(([e])=>{
+    if(e.isIntersecting && !v){
+      v = document.createElement("video");
+      Object.assign(v,{muted:true,loop:true,playsInline:true,preload:"metadata",src});
+      v.setAttribute("muted",""); v.setAttribute("playsinline",""); v.setAttribute("aria-hidden","true");
+      v.style.opacity = 0;
+      v.addEventListener("loadeddata",()=>{v.style.transition="opacity .6s";v.style.opacity=1;},{once:true});
+      v.addEventListener("error",()=>v.remove(),{once:true});
+      el.appendChild(v);
+    }
+    if(!v || !v.isConnected) return;
+    (e.isIntersecting && !reduce) ? v.play().catch(()=>{}) : v.pause();
+  },{rootMargin:"200px",threshold:.01}).observe(el);
+}
+
+// smooth anchor scrolling (through Lenis when it runs)
+function goTo(hash){
+  const t = document.querySelector(hash); if(!t) return;
+  if(lenis) lenis.scrollTo(t); else t.scrollIntoView({behavior:reduce?"auto":"smooth"});
+}
+document.addEventListener("click", e=>{
+  const a = e.target.closest('a[href^="#"]'); if(!a) return;
+  const h = a.getAttribute("href"); if(h.length<2 || !document.querySelector(h)) return;
+  e.preventDefault(); closeMenu(); goTo(h);
+  if(h==="#main"){ document.getElementById("main").setAttribute("tabindex","-1"); document.getElementById("main").focus({preventScroll:true}); }
+});
+
+// mobile menu
+const mbtn = document.getElementById("menuBtn"), mnav = document.getElementById("mnav");
+function closeMenu(){ if(mnav.hidden) return; mnav.hidden = true; mbtn.setAttribute("aria-expanded","false"); if(lenis) lenis.start(); mbtn.focus(); }
+mbtn.addEventListener("click", ()=>{ mnav.hidden = false; mbtn.setAttribute("aria-expanded","true"); if(lenis) lenis.stop(); mnav.querySelector("a").focus(); });
+document.getElementById("menuClose").addEventListener("click", closeMenu);
+
+// player
+const player = document.getElementById("player"), pbody = document.getElementById("pbody");
+let lastFocus = null;
+function bindOpen(el, item){
+  const go = ()=>openPlayer(item);
+  el.addEventListener("click", go);
+  if(el.tagName !== "BUTTON") el.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();go();} });
+}
+function emptyCard(title, msg){
+  const d = document.createElement("div"); d.className = "empty";
+  const h = document.createElement("h3"); h.textContent = title;
+  const p = document.createElement("p"); p.className = "label"; p.textContent = msg;
+  const a = document.createElement("a"); a.className = "btn hot"; a.textContent = "Ask for the full cut";
+  a.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Portfolio: "+title)}`;
+  d.append(h,p,a); return d;
+}
+function openPlayer(item){
+  if(item.ccv){ openLB(VIDS.find(v=>v.id===item.ccv), item.list || null); return; }
+  const src = item.full || "";
+  if(src.startsWith("#")){ goTo(src); return; }
+  if(/^https?:/.test(src)){ window.open(src,"_blank","noopener"); return; }
+  lastFocus = document.activeElement;
+  pbody.innerHTML = "";
+  const local = src || (USE_LOCAL_VIDEOS ? item.preview : "");
+  if(local){
+    const v = document.createElement("video");
+    Object.assign(v,{controls:true,autoplay:true,playsInline:true,src:local});
+    v.addEventListener("error",()=>{ pbody.innerHTML=""; pbody.append(emptyCard(item.title,"This cut isn't uploaded yet. It's available on request.")); },{once:true});
+    pbody.append(v);
+  } else {
+    pbody.append(emptyCard(item.title,"Client work. The full cut is shared privately on request."));
+  }
+  player.hidden = false; document.body.style.overflow = "hidden"; if(lenis) lenis.stop();
+  document.getElementById("close").focus();
+}
+function closePlayer(){ player.hidden = true; pbody.innerHTML = ""; document.body.style.overflow = ""; if(lenis) lenis.start(); if(lastFocus) lastFocus.focus(); }
+document.getElementById("close").onclick = closePlayer;
+player.addEventListener("click", e=>{ if(e.target===player) closePlayer(); });
+addEventListener("keydown", e=>{ if(e.key==="Escape"){ if(!player.hidden) closePlayer(); closeMenu(); } });
+
+const VIDS = window.VIDEOS || [];
+const bestOf = name => VIDS.filter(v=>v.project===name).sort((a,b)=>b.score-a.score)[0];
+document.querySelectorAll(".chapter").forEach(ch=>{
+  const v = ch.dataset.project && bestOf(ch.dataset.project);
+  if(v){ ch.dataset.ccv = v.id; ch.dataset.preview = v.preview; ch.querySelector(".meta b").textContent = `Watch · ${mmss(v.duration)}`; }
+  media(ch.querySelector(".media"), ch.dataset.preview, ch.dataset.fb, v ? v.thumb : "", !!v);
+  bindOpen(ch.querySelector(".frame"), ch.dataset);
+});
+document.querySelectorAll(".reel").forEach(r=>{
+  media(r.querySelector(".media"), r.dataset.preview, r.dataset.fb);
+  bindOpen(r, r.dataset);
+});
+media(document.querySelector(".hero .media"), HERO, "a", "", true);
+
+// ---------- Behance catalogue ----------
+function mmss(s){ return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; }
+const canHover = matchMedia("(hover: hover)").matches;
+const escH = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function vcard(v, list, showCat){
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "vc" + (v.vertical ? " v" : "");
+  b.setAttribute("aria-label", `Play ${v.title}, ${v.kind}, ${mmss(v.duration)}`);
+  b.innerHTML = `<img src="${v.thumb}" alt="" loading="lazy" decoding="async" width="${v.vertical?540:960}" height="${v.vertical?960:540}">
+    ${showCat ? `<span class="cat">${escH(v.category)}</span>` : ""}<span class="dur">${mmss(v.duration)}</span><span class="play" aria-hidden="true"></span>
+    <span class="info"><strong>${escH(v.title)}</strong><span>${escH(v.kind)}</span></span>`;
+  let pv;  // hover preview is only fetched on first hover
+  const start = ()=>{ if(reduce) return;
+    if(!pv){ pv = Object.assign(document.createElement("video"),{src:v.preview,muted:true,loop:true,playsInline:true,preload:"auto"});
+      pv.setAttribute("aria-hidden","true"); pv.addEventListener("error",()=>pv.remove()); b.insertBefore(pv, b.children[1]); }
+    pv.play().then(()=>b.classList.add("playing")).catch(()=>{}); };
+  const stop = ()=>{ if(pv){ pv.pause(); b.classList.remove("playing"); } };
+  if(canHover){ b.addEventListener("pointerenter",start); b.addEventListener("pointerleave",stop); b.addEventListener("focus",start); b.addEventListener("blur",stop); }
+  b.addEventListener("click", ()=>openLB(v, list));
+  return b;
+}
+// best Behance reels lead the reels strip
+const topReels = VIDS.filter(v=>v.vertical).sort((a,b)=>b.score-a.score).slice(0,6);
+const trackEl = document.getElementById("track");
+topReels.slice().reverse().forEach(v=>trackEl.prepend(vcard(v, topReels, false)));
+
+let vcur = "All";
+const slug = c => c.toLowerCase().replace(/[^a-z]+/g,"-");
+const vcats = ["All", ...CATEGORIES.filter(c=>VIDS.some(v=>v.category===c))];
+const fbox = document.getElementById("vfilters");
+fbox.innerHTML = vcats.map(c=>`<button class="vchip" type="button" data-cat="${escH(c)}" aria-pressed="false">${escH(c)}<sup>${c==="All"?VIDS.length:VIDS.filter(v=>v.category===c).length}</sup></button>`).join("");
+function vlist(c){ const o = v=>CATEGORIES.indexOf(v.category);
+  return VIDS.filter(v=>c==="All"||v.category===c).sort((a,b)=>o(a)-o(b) || (a.project===b.project ? b.score-a.score : 0)); }
+function renderGrid(){
+  const list = vlist(vcur), g = document.getElementById("vgrid");
+  fbox.querySelectorAll(".vchip").forEach(x=>x.setAttribute("aria-pressed", x.dataset.cat===vcur));
+  const cards = (vs)=>vs.map((v,i)=>{ const c = vcard(v, list, false); c.style.animationDelay = Math.min(i,12)*40+"ms"; return c; });
+  if(vcur==="All"){ // grouped by niche, each with its own masonry
+    g.className = "";
+    g.replaceChildren(...vcats.slice(1).map(c=>{ const sec = document.createElement("div"); sec.className = "vgroup";
+      const h = document.createElement("h3"); h.className = "label"; h.textContent = `${c} · ${list.filter(v=>v.category===c).length}`;
+      const grid = document.createElement("div"); grid.className = "vgrid"; grid.append(...cards(list.filter(v=>v.category===c)));
+      sec.append(h, grid); return sec; }));
+  } else { g.className = "vgrid"; g.replaceChildren(...cards(list)); }
+  document.getElementById("cat-sub").textContent = vcur==="All" ? `All ${list.length} videos from my Behance, grouped by niche.` : `${list.length} ${vcur.toLowerCase()} videos.`;
+  if(window.ScrollTrigger) ScrollTrigger.refresh();
+}
+fbox.addEventListener("click", e=>{ const b = e.target.closest(".vchip"); if(!b) return; vcur = b.dataset.cat; renderGrid();
+  try{ history.replaceState(null,"", vcur==="All" ? location.pathname : "#videos-"+slug(vcur)); }catch(_){} });
+const fromHash = vcats.find(c=>location.hash==="#videos-"+slug(c)); if(fromHash) vcur = fromHash;
+if(VIDS.length) renderGrid(); else document.getElementById("catalogue").hidden = true;
+
+// lightbox: Adobe's own player = full quality, no hosting cost
+const lb = document.getElementById("lb"); let lbList = [], lbIdx = 0, lbFocus = null;
+function openLB(v, list){ if(!v) return; lbList = list || [v]; lbIdx = Math.max(0, lbList.indexOf(v)); lbFocus = document.activeElement;
+  showLB(); lb.hidden = false; document.body.style.overflow = "hidden"; if(lenis) lenis.stop(); document.getElementById("lb-close").focus(); }
+function fitLB(){ const v = lbList[lbIdx]; if(!v || lb.hidden && !lbList.length) return;
+  const st = document.getElementById("lb-stage").getBoundingClientRect(), r = v.w/v.h; let w = st.width, h = w/r; if(h > st.height){ h = st.height; w = h*r; }
+  Object.assign(document.getElementById("lb-box").style,{width:w+"px",height:h+"px"}); }
+function showLB(){ const v = lbList[lbIdx];
+  document.getElementById("lb-title").textContent = v.title;
+  document.getElementById("lb-meta").textContent = `${v.category} · ${v.kind} · ${mmss(v.duration)}`;
+  document.getElementById("lb-bh").href = v.behance;
+  const f = document.createElement("iframe"); f.src = PLAYER(v.id); f.title = v.title; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true;
+  document.getElementById("lb-box").replaceChildren(f);
+  document.getElementById("lb-prev").hidden = document.getElementById("lb-next").hidden = lbList.length < 2;
+  requestAnimationFrame(fitLB); }
+function closeLB(){ lb.hidden = true; document.getElementById("lb-box").replaceChildren(); document.body.style.overflow = ""; if(lenis) lenis.start(); if(lbFocus) lbFocus.focus(); }
+const lbStep = d=>{ lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLB(); };
+document.getElementById("lb-close").onclick = closeLB;
+document.getElementById("lb-prev").onclick = ()=>lbStep(-1);
+document.getElementById("lb-next").onclick = ()=>lbStep(1);
+lb.addEventListener("click", e=>{ if(e.target===lb || e.target.id==="lb-stage") closeLB(); });
+addEventListener("resize", ()=>{ if(!lb.hidden) fitLB(); });
+addEventListener("keydown", e=>{ if(lb.hidden) return;
+  if(e.key==="Escape") closeLB(); else if(e.key==="ArrowRight") lbStep(1); else if(e.key==="ArrowLeft") lbStep(-1);
+  else if(e.key==="Tab"){ const f=[...lb.querySelectorAll("button:not([hidden]),a,iframe")], i=f.indexOf(document.activeElement);
+    if(e.shiftKey && i<=0){ e.preventDefault(); f.at(-1).focus(); } else if(!e.shiftKey && i===f.length-1){ e.preventDefault(); f[0].focus(); } } });
+
+document.getElementById("mq").innerHTML = [...MARQUEE,...MARQUEE].map(c=>`<span>${c.replace(/&/g,"&amp;")}</span>`).join("");
+
+// copy email
+const copyBtn = document.getElementById("copy");
+copyBtn.addEventListener("click", async ()=>{
+  try{ await navigator.clipboard.writeText(EMAIL); copyBtn.textContent="Copied"; }
+  catch(_){ getSelection().selectAllChildren(document.getElementById("addr")); copyBtn.textContent="Press Ctrl+C"; }
+  setTimeout(()=>copyBtn.textContent="Copy email",1800);
+});
+
+// brief form -> pre-filled email
+document.getElementById("brief").addEventListener("submit", e=>{
+  e.preventDefault();
+  const f = new FormData(e.target), g = k=>(f.get(k)||"").toString().trim();
+  const body = `Name: ${g("name")}\nEmail: ${g("email")}\nProject type: ${g("type")}\nVolume / length: ${g("volume")}\nDeadline: ${g("deadline")}\nBudget: ${g("budget")}\n\n${g("notes")}`;
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("New project: "+g("type"))}&body=${encodeURIComponent(body)}`;
+});
+
+// statement words
+const say = document.getElementById("say");
+say.innerHTML = say.innerHTML.replace(/(<em>.*?<\/em>|[^\s<]+)/g, '<span class="w">$1</span>');
+
+// timecode follows scroll (a 3-minute "film" at 25 fps)
+const tc = document.getElementById("tc");
+function setTC(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const f = Math.round((scrollY / Math.max(max,1)) * 180 * 25);
+  const p = n=>String(n).padStart(2,"0");
+  tc.textContent = `${p(Math.floor(f/90000))}:${p(Math.floor(f/1500)%60)}:${p(Math.floor(f/25)%60)}:${p(f%25)}`;
+}
+addEventListener("scroll", setTC, {passive:true}); setTC();
+
+// floating CTA: hidden on the hero (it has its own buttons) and on the contact section
+const fab = document.getElementById("fab"), fabState = {hero:true, contact:false};
+function fabSync(){ const hide = fabState.hero || fabState.contact; fab.style.opacity = hide?"0":"1"; fab.style.pointerEvents = hide?"none":""; fab.tabIndex = hide?-1:0; }
+new IntersectionObserver(([e])=>{ fabState.hero = e.isIntersecting; fabSync(); }).observe(document.querySelector(".hero"));
+new IntersectionObserver(([e])=>{ fabState.contact = e.isIntersecting; fabSync(); }).observe(document.getElementById("contact"));
+fabSync();
+
+// ---------- scrub canvas (the scrub video is only fetched when its section gets close) ----------
+const cv = document.getElementById("scrubc"), cx = cv.getContext("2d");
+let sv = null, svOK = false, scrubP = 0;
+if(SCRUB){
+  new IntersectionObserver(([e],obs)=>{
+    if(!e.isIntersecting) return; obs.disconnect();
+    sv = Object.assign(document.createElement("video"),{muted:true,playsInline:true,preload:"auto",src:SCRUB});
+    sv.addEventListener("loadeddata",()=>{svOK=true;drawScrub();},{once:true});
+    sv.addEventListener("seeked",drawScrub);
+    sv.addEventListener("error",()=>{svOK=false;});
+  },{rootMargin:"150% 0px"}).observe(document.getElementById("scrub"));
+}
+function sizeScrub(){ const r=Math.min(devicePixelRatio||1,2); cv.width=cv.clientWidth*r; cv.height=cv.clientHeight*r; drawScrub(); }
+function drawScrub(){
+  const w=cv.width,h=cv.height; if(!w) return;
+  if(svOK && sv && sv.videoWidth){
+    const s=Math.max(w/sv.videoWidth,h/sv.videoHeight), dw=sv.videoWidth*s, dh=sv.videoHeight*s;
+    cx.drawImage(sv,(w-dw)/2,(h-dh)/2,dw,dh);
+    cx.fillStyle="rgba(11,6,18,.35)"; cx.fillRect(0,0,w,h);
+    return;
+  }
+  const g=cx.createLinearGradient(0,0,0,h), p=scrubP;
+  g.addColorStop(0,`hsl(${270-p*20},60%,${8+p*6}%)`);
+  g.addColorStop(.6,`hsl(${330+p*20},80%,${18+p*30}%)`);
+  g.addColorStop(1,`hsl(${30+p*10},95%,${20+p*35}%)`);
+  cx.fillStyle=g; cx.fillRect(0,0,w,h);
+  cx.beginPath(); cx.arc(w*.68,h*(.95-p*.35),h*.16,0,7); cx.fillStyle=`rgba(255,${150+p*60},62,${.25+p*.6})`; cx.fill();
+}
+function setScrub(p){
+  scrubP=p;
+  document.getElementById("scrubbar").style.width=(p*100)+"%";
+  const st=document.querySelectorAll(".scrub .stage"), i=Math.min(st.length-1,Math.floor(p*st.length));
+  st.forEach((s,k)=>s.classList.toggle("on",k===i));
+  if(svOK && sv && sv.duration) sv.currentTime=p*(sv.duration-.05); else drawScrub();
+}
+addEventListener("resize",sizeScrub);
+
+// hero mask: match the SVG to the screen shape so the full name fits on phones (portrait) as well as desktop
+function fitMask(){
+  const H = Math.max(900, Math.round(1600 * innerHeight / Math.max(innerWidth,1)));
+  const svg = document.getElementById("mask"); svg.setAttribute("viewBox", `0 0 1600 ${H}`);
+  svg.querySelectorAll(".mr").forEach(r=>r.setAttribute("height", H));
+  const t = document.getElementById("maskText"), fs = H > 1200 ? 440 : 400;
+  t.setAttribute("font-size", fs); t.setAttribute("y", Math.round(H/2 + fs*0.36));
+}
+fitMask(); addEventListener("resize", fitMask);
+
+// ---------- motion (only when GSAP loaded and the visitor allows motion) ----------
+if(!reduce && window.gsap && window.ScrollTrigger){
+  document.documentElement.classList.add("motion");
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){
+    lenis = new Lenis({lerp:.09});
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+  }
+  sizeScrub();
+
+  gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"+=180%",pin:true,scrub:1}})
+    .to("#mask",{scale:38,transformOrigin:"47% 52%",ease:"power2.in",duration:1})
+    .to("#mask",{opacity:0,duration:.15},"-=.15")
+    .to(".hint",{opacity:0,duration:.1},0)
+    .fromTo(".hero .media",{scale:1.25},{scale:1,duration:1.1,ease:"none"},0)
+    .to(".hero .after",{opacity:1,duration:.3})
+    .from(".hero .after h1",{yPercent:30,duration:.3},"<");
+
+  gsap.to("#say .w",{opacity:1,stagger:.05,ease:"none",
+    scrollTrigger:{trigger:"#say",start:"top 75%",end:"bottom 45%",scrub:true}});
+
+  ScrollTrigger.create({trigger:"#scrub",start:"top top",end:"+=300%",pin:true,scrub:true,onUpdate:s=>setScrub(s.progress)});
+  setScrub(0);
+
+  document.querySelectorAll(".chapter").forEach(ch=>{
+    gsap.timeline({scrollTrigger:{trigger:ch,start:"top top",end:"+=120%",pin:true,scrub:1}})
+      .to(ch.querySelector(".frame"),{clipPath:"inset(0% 0% 0% 0% round 0px)",ease:"power2.out"})
+      .from(ch.querySelector(".media"),{scale:1.3,ease:"none"},0)
+      .from(ch.querySelector("h3"),{yPercent:60,opacity:0},.15)
+      .from(ch.querySelector(".meta"),{opacity:0,y:20},.3);
+  });
+
+  const track = document.getElementById("track");
+  const dist = ()=>Math.max(0, track.scrollWidth - innerWidth);
+  gsap.to(track,{x:()=>-dist(),ease:"none",
+    scrollTrigger:{trigger:".reels",start:"top top",end:()=>"+="+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
+
+  gsap.utils.toArray(".craft > div, .niche, .case, .plan, .steps li").forEach(el=>{
+    gsap.from(el,{y:40,opacity:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 95%",once:true}});
+  });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>ScrollTrigger.refresh());
+  addEventListener("load",()=>ScrollTrigger.refresh());
+} else {
+  sizeScrub(); setScrub(0);
+}
+});
+</script>
+</body>
+</html>
