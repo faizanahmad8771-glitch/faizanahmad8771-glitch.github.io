@@ -94,7 +94,8 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
 .motion .hero .after{opacity:0}
 html:not(.motion) .hero svg.mask{display:none}
 .hero .after{position:absolute;inset:0;z-index:3;display:grid;align-content:end;gap:18px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 80px);
-  background:linear-gradient(0deg,rgba(11,6,18,.9),rgba(11,6,18,.25) 60%,transparent)}
+  background:linear-gradient(0deg,rgba(11,6,18,.92),rgba(11,6,18,.35) 55%,rgba(11,6,18,.55)),linear-gradient(90deg,rgba(11,6,18,.75),rgba(11,6,18,0) 65%)}
+.hero .media img.poster{object-position:50% 45%;filter:saturate(1.05)}
 .hero .after h1{font-size:clamp(52px,12vw,200px)}
 .hero .after h1 span{color:var(--heat)}
 .hero .after p{max-width:52ch;color:var(--paper);opacity:.9;margin:0}
@@ -109,12 +110,26 @@ html:not(.motion) .hint{display:none}
 .statement em{font-style:normal;color:var(--sun)}
 
 /* ---------- proof numbers ---------- */
-.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);padding-inline:0}
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line);padding-inline:0}
+.proof div:nth-child(4){grid-column:1/-1;order:5}
+@media (min-width:1000px){.proof{grid-template-columns:repeat(5,1fr)}.proof div:nth-child(4){grid-column:auto;order:0}}
+@media (max-width:700px){.proof div{padding:22px 16px}.proof span{font-size:13px}}
 .proof div{background:var(--ink);padding:28px 20px;display:grid;gap:8px;align-content:start}
-.proof b{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1;color:var(--paper);white-space:nowrap}
+.proof b{font-family:var(--display);font-weight:400;font-size:clamp(32px,3vw,52px);line-height:1;color:var(--paper);white-space:nowrap}
 .proof span{color:var(--mute);font-size:14px;max-width:28ch}
-.logos{display:flex;flex-wrap:wrap;gap:10px 28px;padding-block:36px 14vh;align-items:center;margin:0}
-.logos li{list-style:none;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);opacity:.75}
+.clients{padding-block:0 14vh;display:grid;gap:18px;overflow:hidden}
+.clients-h{margin:0;padding-block:56px 26px;color:var(--mute);white-space:normal}
+.mq{display:flex;width:max-content}
+.clients{-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq ul{display:flex;align-items:center;margin:0;padding:0;animation:mq 46s linear infinite}
+.mq.rev ul{animation-direction:reverse;animation-duration:54s}
+.clients:hover .mq ul{animation-play-state:paused}
+.mq li{list-style:none;white-space:nowrap;font-family:var(--display);font-size:clamp(28px,4.2vw,64px);line-height:1.1;text-transform:uppercase;color:var(--paper);opacity:.9;transition:color .25s,opacity .25s}
+.mq.rev li{color:transparent;-webkit-text-stroke:1px rgba(255,244,236,.55);opacity:1}
+.mq li::after{content:"\2726";display:inline-block;margin:0 .6em;font-size:.45em;vertical-align:middle;color:var(--heat);-webkit-text-stroke:0}
+.mq li:hover{color:var(--heat);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.mq{width:auto;flex-wrap:wrap}.mq ul{flex-wrap:wrap;animation:none}.mq ul[aria-hidden]{display:none}}
 
 /* ---------- scrub ---------- */
 .scrub{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--ink)}
@@ -321,7 +336,7 @@ html:not(.motion) .reel{scroll-snap-align:start}
 <main id="main">
 <!-- HERO -->
 <section class="hero" id="top" aria-label="Intro">
-  <div class="media"></div>
+  <div class="media"><img class="poster" src="media/hero.jpg" srcset="media/hero-960.jpg 960w, media/hero.jpg 1920w" sizes="100vw" alt="Two-camera podcast set from AI Across Borders, edited by Faizan" fetchpriority="high" decoding="async"></div>
   <svg class="mask" id="mask" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><mask id="m"><rect class="mr" width="1600" height="900" fill="#fff"/>
       <text id="maskText" x="800" y="560" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="400" fill="#000">FAIZAN</text></mask></defs>
@@ -350,10 +365,11 @@ html:not(.motion) .reel{scroll-snap-align:start}
     <div><b>70+ · 40+ · 4</b><span>testimonials, reels and highlight films for Indus Conclave 2025</span></div>
     <div><b>1 TB+</b><span>media archive organised and managed</span></div>
   </div>
-  <!-- TODO: get each client's OK before naming them publicly; delete any who say no -->
-  <ul class="logos gut" aria-label="Clients and organisations">
-    <li>Amplify Potential / Addo AI</li><li>Noon personal branding</li><li>University of Central Punjab</li><li>FAST NUCES</li><li>Dunya Foundation</li><li>UN Women (coverage)</li><li>Second Cup</li><li>Zero Degree</li><li>Askolay</li><li>Mall of Hafizabad</li><li>Amanah Mall</li><li>Master Biryani</li><li>YDC</li><li>Taakra</li>
-  </ul>
+  <p class="label gut clients-h">Trusted by brands, founders and institutions</p>
+  <div class="clients" aria-label="Clients and organisations">
+    <div class="mq"><ul><li>Amplify Potential / Addo AI</li><li>Noon personal branding</li><li>University of Central Punjab</li><li>FAST NUCES</li><li>Dunya Foundation</li><li>UN Women (coverage)</li><li>Second Cup</li></ul><ul aria-hidden="true"><li>Amplify Potential / Addo AI</li><li>Noon personal branding</li><li>University of Central Punjab</li><li>FAST NUCES</li><li>Dunya Foundation</li><li>UN Women (coverage)</li><li>Second Cup</li></ul></div>
+    <div class="mq rev"><ul><li>Zero Degree</li><li>Askolay</li><li>Mall of Hafizabad</li><li>Amanah Mall</li><li>Master Biryani</li><li>YDC</li><li>Taakra</li></ul><ul aria-hidden="true"><li>Zero Degree</li><li>Askolay</li><li>Mall of Hafizabad</li><li>Amanah Mall</li><li>Master Biryani</li><li>YDC</li><li>Taakra</li></ul></div>
+  </div>
 </section>
 
 <!-- SCRUB: scroll plays videos/scrub.mp4 frame by frame -->
@@ -662,7 +678,6 @@ html:not(.motion) .reel{scroll-snap-align:start}
    Set USE_LOCAL_VIDEOS = true once the preview files are in the videos/ folder.
    While it is false no local video is requested, so the page shows colour placeholders with zero 404 errors. */
 const USE_LOCAL_VIDEOS = false;
-const HERO = "media/hero.mp4";          // montage built from the Behance commercials
 /* Scroll-scrubbed video. Export with a keyframe on EVERY frame or scrubbing stutters:
    ffmpeg -i showreel.mp4 -vf scale=1920:-2 -c:v libx264 -g 1 -crf 23 -an -movflags +faststart videos/scrub.mp4 */
 const SCRUB = "media/scrub.mp4";        // 10 s of the Hyundai commercial, all-intra
@@ -773,7 +788,6 @@ document.querySelectorAll(".reel").forEach(r=>{
   media(r.querySelector(".media"), r.dataset.preview, r.dataset.fb);
   bindOpen(r, r.dataset);
 });
-media(document.querySelector(".hero .media"), HERO, "a", "", true);
 
 // ---------- Behance catalogue ----------
 function mmss(s){ return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; }
