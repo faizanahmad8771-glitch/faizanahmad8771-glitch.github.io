@@ -226,6 +226,7 @@ html:not(.motion) .reel{scroll-snap-align:start}
 .plan .price small{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.1em}
 .plan .price small{display:block;margin-top:8px}
 .rate-notes i{font-style:normal}
+.plan .incl{margin:0;color:var(--mute);font-size:14px}
 .region{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
 .region button{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--paper);cursor:pointer;transition:background .2s,border-color .2s}
 .region button:hover{border-color:var(--paper)}
@@ -293,6 +294,7 @@ html:not(.motion) .reel{scroll-snap-align:start}
 .vgrid .vc{margin:0}
 @media (max-width:900px){.vgrid.v{grid-template-columns:repeat(min(var(--n),3),minmax(0,1fr))}.vgrid.h{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}}
 @media (max-width:560px){.vgrid.v{grid-template-columns:repeat(2,minmax(0,1fr))}.vgrid.h{grid-template-columns:1fr}}
+@media (max-width:700px){.vgrid.mix{grid-template-columns:repeat(var(--vn),minmax(0,1fr))!important}.vgrid.mix>.vc:first-child{grid-column:1/-1}}
 @media (max-width:700px){.vfilters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.vchip{flex:none}}
 .vgroup{margin-bottom:48px}.vgroup>h3{margin:0 0 16px;font-size:13px;color:var(--heat)}
 .vc{position:relative;display:block;width:100%;border:0;padding:0;margin:0 0 18px;background:#140a1f;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;aspect-ratio:16/9;isolation:isolate;break-inside:avoid;color:var(--paper);
@@ -513,18 +515,18 @@ html:not(.motion) .reel{scroll-snap-align:start}
   </div>
   <div class="rates">
     <article class="plan"><span class="label">Starter</span><h3>Get consistent</h3><div class="price" data-p="0"></div>
-      <ul><li class="todo">TODO: list what Starter includes (e.g. reels or episodes per month)</li></ul></article>
+      <!-- TODO: list what Starter includes (e.g. reels or episodes per month) --><p class="incl">Deliverables tailored to your content. Ask for a breakdown.</p></article>
     <article class="plan hot"><span class="label">Growth</span><h3>Post more, grow faster</h3><div class="price" data-p="1"></div>
-      <ul><li class="todo">TODO: list what Growth includes</li></ul></article>
+      <!-- TODO: list what Growth includes --><p class="incl">Deliverables tailored to your content. Ask for a breakdown.</p></article>
     <article class="plan"><span class="label">Premium</span><h3>Full content engine</h3><div class="price" data-p="2"></div>
-      <ul><li class="todo">TODO: list what Premium includes</li></ul></article>
+      <!-- TODO: list what Premium includes --><p class="incl">Deliverables tailored to your content. Ask for a breakdown.</p></article>
   </div>
   <!-- TODO: confirm these per-piece rates are still current (they are from before the Nov 2026 packages) -->
   <div class="rate-notes"><span><b>Podcast episode</b> from <i data-p="3"></i></span><span><b>Short clip</b> from <i data-p="4"></i></span><span><b>Hourly</b> <i data-p="5"></i> / hour</span><span><b>Also on</b> Upwork</span></div>
 </section>
 
 <!-- TESTIMONIALS: only real words from real clients -->
-<section class="gut" id="kind-words" aria-labelledby="quotes-h">
+<section class="gut" id="kind-words" aria-labelledby="quotes-h" hidden><!-- unhide once real quotes replace the TODOs -->
   <div class="shead"><h2 id="quotes-h">Kind <span>words</span></h2></div>
   <div class="quotes">
     <blockquote class="quote"><p class="todo">TODO: paste Pavan's voice-note testimonial here, word for word (or embed the testimonial reel).</p><footer>Pavan · Real estate, Dubai</footer></blockquote>
@@ -565,7 +567,7 @@ html:not(.motion) .reel{scroll-snap-align:start}
         <dt>Client &amp; goal</dt><dd>Dr. Ayesha Khanna, AI expert and author, via Amplify Potential (Addo AI): a regular video podcast plus Instagram Reels.</dd>
         <dt>Given</dt><dd>Raw episode recordings and transcripts.</dd>
         <dt>What I did</dt><dd>Full episode edits end to end, social clips, YouTube chapters, descriptions and captions for every release.</dd>
-        <dt>Result</dt><dd>Published on the AI Across Borders YouTube channel since April 2026. <span class="todo">TODO: add a real view or subscriber figure if you have one</span></dd>
+        <dt>Result</dt><dd>Published on the AI Across Borders YouTube channel since April 2026.<!-- TODO: add a real view or subscriber figure --></dd>
       </dl>
       <div class="links"><a class="btn ghost" href="https://www.youtube.com/channel/UC8HKpgUh9h-KnfXcMsttxGA" target="_blank" rel="noopener">YouTube channel</a><a class="btn ghost" href="https://drive.google.com/file/d/1_pDJr_nF5ITBw8x_nAGgWn7YeBTjsuGj/view?usp=sharing" target="_blank" rel="noopener">Podcast trailer</a><a class="btn ghost" href="https://www.instagram.com/ayeshakhanna/" target="_blank" rel="noopener">Reels</a></div>
     </article>
@@ -583,8 +585,7 @@ html:not(.motion) .reel{scroll-snap-align:start}
       <dl>
         <dt>Client &amp; goal</dt><dd>A mall launch package: six vertical reels selling the shops, the brands and possession day.</dd>
         <dt>Given</dt><dd>Presenter footage and brand-outlet B-roll.</dd>
-        <dt>What I did</dt><dd>Six reels with brand B-roll matched to every mention (Nishat, Bareeze, Limelight, Maria B…), name cards, phone-number footers and a "Possession Day" kinetic title.</dd>
-        <dt>Result</dt><dd><span class="todo">TODO: add the outcome (leads, views) once the client shares it</span></dd>
+        <dt>What I did</dt><dd>Six reels with brand B-roll matched to every mention (Nishat, Bareeze, Limelight, Maria B…), name cards, phone-number footers and a "Possession Day" kinetic title.</dd><!-- TODO: add the outcome (leads, views) once the client shares it -->
       </dl>
     </article>
     <article class="case">
@@ -601,8 +602,7 @@ html:not(.motion) .reel{scroll-snap-align:start}
       <dl>
         <dt>Client &amp; goal</dt><dd>A shoe business (via Talha): factory, packing and customer stories for social.</dd>
         <dt>Given</dt><dd>Shop, racks, factory and customer footage.</dd>
-        <dt>What I did</dt><dd>Customer reels (Qaiser, Rahim, Rafey 1 &amp; 2), each delivered with and without text, plus Factory and Order Packing films and a graded Customer cut.</dd>
-        <dt>Result</dt><dd><span class="todo">TODO: add the outcome if known</span></dd>
+        <dt>What I did</dt><dd>Customer reels (Qaiser, Rahim, Rafey 1 &amp; 2), each delivered with and without text, plus Factory and Order Packing films and a graded Customer cut.</dd><!-- TODO: add the outcome if known -->
       </dl>
     </article>
     <article class="case">
@@ -610,8 +610,7 @@ html:not(.motion) .reel{scroll-snap-align:start}
       <dl>
         <dt>Client &amp; goal</dt><dd>Consultant Urologist, Chattha Hospital Gujranwala: patient-education videos.</dd>
         <dt>Given</dt><dd>His script and talking-head footage.</dd>
-        <dt>What I did</dt><dd>Edit, B-roll and captions held at one fixed height, using his exact script wording and spellings.</dd>
-        <dt>Result</dt><dd><span class="todo">TODO: add the outcome if known</span></dd>
+        <dt>What I did</dt><dd>Edit, B-roll and captions held at one fixed height, using his exact script wording and spellings.</dd><!-- TODO: add the outcome if known -->
       </dl>
     </article>
   </div>
@@ -643,7 +642,7 @@ html:not(.motion) .reel{scroll-snap-align:start}
     <label>Project type<select name="type"><option>Podcast episodes + clips</option><option>Talking-head / personal-brand reels</option><option>Real estate reels</option><option>Restaurant / food reels</option><option>Brand / retail campaign</option><option>Event coverage</option><option>Documentary</option><option>Shoot (video / photo) in Lahore</option><option>Something else</option></select></label>
     <label>Videos per month / length<input name="volume" placeholder="e.g. 12 reels, or 4 × 60 min episodes"></label>
     <label>Deadline<input name="deadline" placeholder="e.g. first batch by the 15th"></label>
-    <label>Budget<select name="budget"><option>Not sure yet</option><option>Under $550 / month</option><option>$550 – $950 / month</option><option>$950 – $1,600 / month</option><option>$1,600+ / month</option><option>One-off project</option></select></label>
+    <label>Budget<select name="budget"><option>Not sure yet</option><option data-b="0">Under $550 / month</option><option data-b="1">$550 – $950 / month</option><option data-b="2">$950 – $1,600 / month</option><option data-b="3">$1,600+ / month</option><option>One-off project</option></select></label>
     <label class="wide">Links &amp; notes<textarea name="notes" placeholder="Your channel or Instagram, reference videos, footage size"></textarea></label>
     <div class="row"><button class="btn hot" type="submit">Send brief</button><a class="btn ghost" href="https://wa.me/923314949161?text=Hi%20Faizan%2C%20I%20saw%20your%20portfolio%20and%20have%20a%20video%20project." target="_blank" rel="noopener">WhatsApp</a></div>
   </form>
@@ -687,13 +686,13 @@ html:not(.motion) .reel{scroll-snap-align:start}
 const USE_LOCAL_VIDEOS = false;
 /* Scroll-scrubbed video. Export with a keyframe on EVERY frame or scrubbing stutters:
    ffmpeg -i showreel.mp4 -vf scale=1920:-2 -c:v libx264 -g 1 -crf 23 -an -movflags +faststart videos/scrub.mp4 */
-const SCRUB = "media/scrub.mp4";        // 10 s of the Hyundai commercial, all-intra
+const SCRUB = "media/scrub.mp4?v=2";        // 10 s of the Coya event film (4K source), all-intra
 const EMAIL = "faizan.ahmad8771@gmail.com";
 const MARQUEE = ["Podcasts","Talking heads","Dubai real estate","Restaurants","Malls","Doctors","AI leaders","Events","Documentary","Music & DJ","Colour","Captions","Videography","Photography"];
 /* Behance catalogue (data.js is generated by portfolio-work/build_media.py) */
 const CATEGORIES = ["Podcast Editing","Short-Form Reels","Restaurant & Food","Brand & Product","Commercials"];
 /* Curated: local renders (local.js, built by portfolio-work/build_local.py) + a few Behance pieces. Max ~6 per niche. */
-const FROM_BEHANCE = {"Hyundai GRW":"Commercials","Al Saeed":"Commercials","Klasha Marker & LGS":"Commercials","The Paint Box":"Brand & Product"};
+const FROM_BEHANCE = {"Hyundai GRW":"Commercials","The Paint Box":"Brand & Product"};   // Al Saeed + Klasha dropped: footage too soft next to the rest
 const PLAYER = id => `https://www-ccv.adobe.io/v1/player/ccv/${id}/embed?api_key=behance1&bgcolor=%230b0612`;
 /* ================================== */
 
@@ -835,11 +834,19 @@ function renderGrid(){
   fbox.querySelectorAll(".vchip").forEach(x=>x.setAttribute("aria-pressed", x.dataset.cat===vcur));
   const cards = (vs)=>vs.map((v,i)=>{ const c = vcard(v, list, false); c.style.animationDelay = Math.min(i,12)*40+"ms"; return c; });
   // landscape and vertical cuts get separate rows; columns = item count (max 6, else two even rows) so rows end flush
-  const rows = (vs)=>[vs.filter(v=>!v.vertical), vs.filter(v=>v.vertical)].filter(r=>r.length).map(r=>{
+  const rows = (vs)=>{
+    const h = vs.filter(v=>!v.vertical), vv = vs.filter(v=>v.vertical);
+    if(h.length===1 && vv.length && vv.length<=4){ // one wide + reels share a row; fr = aspect so all cards are equal height
+      const grid = document.createElement("div"); grid.className = "vgrid mix";
+      grid.style.gridTemplateColumns = `${(256/81).toFixed(3)}fr repeat(${vv.length},1fr)`; grid.style.setProperty("--vn", vv.length);
+      grid.append(...cards([...h, ...vv])); return [grid];
+    }
+    return [h, vv].filter(r=>r.length).map(r=>{
     const grid = document.createElement("div"), cap = r[0].vertical ? 6 : 3;
     grid.className = "vgrid " + (r[0].vertical ? "v" : "h");
     grid.style.setProperty("--n", r.length<=cap ? r.length : Math.ceil(r.length/Math.ceil(r.length/cap)));
     grid.append(...cards(r)); return grid; });
+  };
   g.className = "";
   if(vcur==="All"){ // grouped by niche
     g.replaceChildren(...vcats.slice(1).map(c=>{ const sec = document.createElement("div"); sec.className = "vgroup";
@@ -941,7 +948,7 @@ function drawScrub(){
   if(svOK && sv && sv.videoWidth){
     const s=Math.max(w/sv.videoWidth,h/sv.videoHeight), dw=sv.videoWidth*s, dh=sv.videoHeight*s;
     cx.drawImage(sv,(w-dw)/2,(h-dh)/2,dw,dh);
-    cx.fillStyle="rgba(11,6,18,.35)"; cx.fillRect(0,0,w,h);
+    cx.fillStyle="rgba(11,6,18,.5)"; cx.fillRect(0,0,w,h);
     return;
   }
   const g=cx.createLinearGradient(0,0,0,h), p=scrubP;
@@ -983,6 +990,8 @@ function setRegion(r){
   document.querySelectorAll("#rates [data-p]").forEach(el=>{ const i=+el.dataset.p;
     el.innerHTML = i<3 ? `${fmt(R.v[i])} <small>/ MONTH</small>` : fmt(R.v[i]); });
   document.querySelectorAll(".region button").forEach(b=>b.setAttribute("aria-checked", b.dataset.r===r));
+  const [a,b,c] = R.v.map(fmt);
+  document.querySelectorAll("option[data-b]").forEach(o=>{ o.textContent = [`Under ${a} / month`,`${a} – ${b} / month`,`${b} – ${c} / month`,`${c}+ / month`][+o.dataset.b]; });
 }
 document.querySelectorAll(".region button").forEach(b=>b.addEventListener("click",()=>setRegion(b.dataset.r)));
 setRegion((tz=>/Karachi/.test(tz)?"pk":/Dubai|Riyadh|Qatar|Bahrain|Kuwait|Muscat/.test(tz)?"gulf":/London|Belfast|Guernsey|Jersey|Isle_of_Man/.test(tz)?"uk":/^Europe\//.test(tz)?"eu":"us")(Intl.DateTimeFormat().resolvedOptions().timeZone||""));
