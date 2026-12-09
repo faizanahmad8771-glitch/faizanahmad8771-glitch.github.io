@@ -381,6 +381,13 @@ html:not(.motion) .reel{scroll-snap-align:start}
   </div>
 </section>
 
+<!-- REELS. data-full: Instagram/YouTube post link or videos/xxx.mp4. TODO: add a direct post link for each reel (with the client's OK) -->
+<section class="reels" id="reels" aria-labelledby="reels-h">
+  <div class="shead gut"><h2 id="reels-h">Short <span>form</span><br>long reach</h2><span class="label">9:16 · plays while on screen · tap to open</span></div>
+  <div class="track gut" id="track">
+  </div>
+</section>
+
 <!-- CHAPTERS (featured work)
      data-preview = short muted loop in videos/ (5-15 s, 720p, no audio, under ~8 MB)
      data-full    = YouTube/Instagram/Drive link, a local mp4, "#section" to jump, or "" = "full cut on request" card -->
@@ -426,13 +433,6 @@ html:not(.motion) .reel{scroll-snap-align:start}
 
 
 </div>
-
-<!-- REELS. data-full: Instagram/YouTube post link or videos/xxx.mp4. TODO: add a direct post link for each reel (with the client's OK) -->
-<section class="reels" id="reels" aria-labelledby="reels-h">
-  <div class="shead gut"><h2 id="reels-h">Short <span>form</span><br>long reach</h2><span class="label">9:16 · plays while on screen · tap to open</span></div>
-  <div class="track gut" id="track">
-  </div>
-</section>
 
 <!-- NICHES: every niche here is backed by real work -->
 <section class="catalogue gut" id="catalogue" aria-labelledby="cat-h">
@@ -984,6 +984,11 @@ if(!reduce && window.gsap && window.ScrollTrigger){
   gsap.to("#say .w",{opacity:1,stagger:.05,ease:"none",
     scrollTrigger:{trigger:"#say",start:"top 75%",end:"bottom 45%",scrub:true}});
 
+  const track = document.getElementById("track");
+  const dist = ()=>Math.max(0, track.scrollWidth - innerWidth);
+  gsap.to(track,{x:()=>-dist(),ease:"none",
+    scrollTrigger:{trigger:".reels",start:"top top",end:()=>"+="+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
+
   document.querySelectorAll(".chapter").forEach(ch=>{
     gsap.timeline({scrollTrigger:{trigger:ch,start:"top top",end:"+=120%",pin:true,scrub:1}})
       .to(ch.querySelector(".frame"),{clipPath:"inset(0% 0% 0% 0% round 0px)",ease:"power2.out"})
@@ -992,12 +997,8 @@ if(!reduce && window.gsap && window.ScrollTrigger){
       .from(ch.querySelector(".meta"),{opacity:0,y:20},.3);
   });
 
-  const track = document.getElementById("track");
-  const dist = ()=>Math.max(0, track.scrollWidth - innerWidth);
-  gsap.to(track,{x:()=>-dist(),ease:"none",
-    scrollTrigger:{trigger:".reels",start:"top top",end:()=>"+="+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
 
-  // pins must be created in page order: #scrub sits below the chapters and reels
+  // pins must be created in page order: reels, chapters, then #scrub
   ScrollTrigger.create({trigger:"#scrub",start:"top top",end:"+=300%",pin:true,scrub:true,onUpdate:s=>setScrub(s.progress)});
   setScrub(0);
 
