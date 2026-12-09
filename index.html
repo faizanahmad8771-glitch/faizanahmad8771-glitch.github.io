@@ -224,7 +224,12 @@ html:not(.motion) .reel{scroll-snap-align:start}
 .plan h3{font-size:36px}
 .plan .price{font-family:var(--display);font-size:56px;line-height:1}
 .plan .price small{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.1em}
-.plan .pk{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.plan .price small{display:block;margin-top:8px}
+.rate-notes i{font-style:normal}
+.region{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.region button{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--paper);cursor:pointer;transition:background .2s,border-color .2s}
+.region button:hover{border-color:var(--paper)}
+.region button[aria-checked="true"]{background:var(--heat);border-color:var(--heat);color:var(--ink)}
 .plan ul{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
 .rate-notes{display:flex;flex-wrap:wrap;gap:10px 28px;padding-block:28px 12vh;color:var(--mute);font-size:15px}
 .rate-notes b{color:var(--paper)}
@@ -503,16 +508,19 @@ html:not(.motion) .reel{scroll-snap-align:start}
 <!-- RATES (Faizan's monthly packages since 17 Nov 2026) -->
 <section class="gut" id="rates" aria-labelledby="rates-h">
   <div class="shead"><h2 id="rates-h">Packages <span>&amp;</span> rates</h2><p>Monthly retainers for steady content. One-off projects welcome too.</p></div>
+  <div class="region" role="radiogroup" aria-label="Show prices for">
+    <button type="button" role="radio" data-r="pk">Pakistan</button><button type="button" role="radio" data-r="gulf">Gulf</button><button type="button" role="radio" data-r="uk">UK</button><button type="button" role="radio" data-r="eu">Europe</button><button type="button" role="radio" data-r="us">USA &amp; worldwide</button>
+  </div>
   <div class="rates">
-    <article class="plan"><span class="label">Starter</span><h3>Get consistent</h3><div class="price">$550 <small>/ MONTH</small></div><span class="pk">Pakistan: PKR 50,000 / month</span>
+    <article class="plan"><span class="label">Starter</span><h3>Get consistent</h3><div class="price" data-p="0"></div>
       <ul><li class="todo">TODO: list what Starter includes (e.g. reels or episodes per month)</li></ul></article>
-    <article class="plan hot"><span class="label">Growth</span><h3>Post more, grow faster</h3><div class="price">$950 <small>/ MONTH</small></div><span class="pk">Pakistan: PKR 85,000 / month</span>
+    <article class="plan hot"><span class="label">Growth</span><h3>Post more, grow faster</h3><div class="price" data-p="1"></div>
       <ul><li class="todo">TODO: list what Growth includes</li></ul></article>
-    <article class="plan"><span class="label">Premium</span><h3>Full content engine</h3><div class="price">$1,600 <small>/ MONTH</small></div><span class="pk">Pakistan: PKR 125,000 / month</span>
+    <article class="plan"><span class="label">Premium</span><h3>Full content engine</h3><div class="price" data-p="2"></div>
       <ul><li class="todo">TODO: list what Premium includes</li></ul></article>
   </div>
   <!-- TODO: confirm these per-piece rates are still current (they are from before the Nov 2026 packages) -->
-  <div class="rate-notes"><span><b>Podcast episode</b> from $150</span><span><b>Short clip</b> from $25</span><span><b>Hourly</b> $25 / hour</span><span><b>Also on</b> Upwork</span></div>
+  <div class="rate-notes"><span><b>Podcast episode</b> from <i data-p="3"></i></span><span><b>Short clip</b> from <i data-p="4"></i></span><span><b>Hourly</b> <i data-p="5"></i> / hour</span><span><b>Also on</b> Upwork</span></div>
 </section>
 
 <!-- TESTIMONIALS: only real words from real clients -->
@@ -961,6 +969,23 @@ function fitMask(){
   t.setAttribute("font-size", fs); t.setAttribute("y", Math.round(H/2 + fs*0.36));
 }
 fitMask(); addEventListener("resize", fitMask);
+
+// ---------- regional rates: [Starter, Growth, Premium /month, episode, clip, hourly] ----------
+const RATES = {
+  pk:   {cur:"PKR ", v:[50000, 85000, 125000, 14000, 2500, 2500]},
+  gulf: {cur:"AED ", v:[1800, 3200, 5500, 500, 90, 90]},
+  uk:   {cur:"£",    v:[450, 750, 1250, 120, 20, 20]},
+  eu:   {cur:"€",    v:[500, 875, 1450, 140, 23, 23]},
+  us:   {cur:"$",    v:[550, 950, 1600, 150, 25, 25]},
+};
+function setRegion(r){
+  const R = RATES[r], fmt = n=>R.cur+n.toLocaleString("en-US");
+  document.querySelectorAll("#rates [data-p]").forEach(el=>{ const i=+el.dataset.p;
+    el.innerHTML = i<3 ? `${fmt(R.v[i])} <small>/ MONTH</small>` : fmt(R.v[i]); });
+  document.querySelectorAll(".region button").forEach(b=>b.setAttribute("aria-checked", b.dataset.r===r));
+}
+document.querySelectorAll(".region button").forEach(b=>b.addEventListener("click",()=>setRegion(b.dataset.r)));
+setRegion((tz=>/Karachi/.test(tz)?"pk":/Dubai|Riyadh|Qatar|Bahrain|Kuwait|Muscat/.test(tz)?"gulf":/London|Belfast|Guernsey|Jersey|Isle_of_Man/.test(tz)?"uk":/^Europe\//.test(tz)?"eu":"us")(Intl.DateTimeFormat().resolvedOptions().timeZone||""));
 
 // ---------- motion (only when GSAP loaded and the visitor allows motion) ----------
 if(!reduce && window.gsap && window.ScrollTrigger){
