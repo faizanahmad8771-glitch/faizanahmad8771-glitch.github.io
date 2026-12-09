@@ -90,9 +90,6 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
 /* ---------- HERO ---------- */
 .hero{position:relative;height:100vh;height:100svh;overflow:hidden}
 .hero .media{z-index:0}
-.hero svg.mask{position:absolute;inset:0;width:100%;height:100%;z-index:2;will-change:transform}
-.motion .hero .after{opacity:0}
-html:not(.motion) .hero svg.mask{display:none}
 .hero .after{position:absolute;inset:0;z-index:3;display:grid;align-content:end;gap:18px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 80px);
   background:linear-gradient(0deg,rgba(11,6,18,.92),rgba(11,6,18,.35) 55%,rgba(11,6,18,.55)),linear-gradient(90deg,rgba(11,6,18,.75),rgba(11,6,18,0) 65%)}
 .hero .media img.poster{object-position:50% 45%;filter:saturate(1.05)}
@@ -100,8 +97,6 @@ html:not(.motion) .hero svg.mask{display:none}
 .hero .after h1 span{color:var(--heat)}
 .hero .after p{max-width:52ch;color:var(--paper);opacity:.9;margin:0}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hint{position:absolute;z-index:4;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);transform:translateX(-50%);color:var(--paper);white-space:nowrap}
-html:not(.motion) .hint{display:none}
 
 /* ---------- statement ---------- */
 .statement{padding-block:20vh 12vh}
@@ -328,7 +323,7 @@ html:not(.motion) .reel{scroll-snap-align:start}
 .player .empty h3{font-size:clamp(36px,7vw,56px)}
 
 @media (max-width:860px){.bar nav{display:none}.menu-btn{display:block}.chapter .meta{text-align:left}.motion .chapter .frame{clip-path:inset(8% 5% 8% 5% round 14px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero .after{opacity:1}.hero svg.mask{display:none}.statement .w{opacity:1}.chapter .frame{clip-path:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.statement .w{opacity:1}.chapter .frame{clip-path:none}}
 </style>
 </head>
 <body>
@@ -353,18 +348,12 @@ html:not(.motion) .reel{scroll-snap-align:start}
 <!-- HERO -->
 <section class="hero" id="top" aria-label="Intro">
   <div class="media"><img class="poster" src="media/hero.jpg" srcset="media/hero-960.jpg 960w, media/hero.jpg 1920w" sizes="100vw" alt="Two-camera podcast set from AI Across Borders, edited by Faizan" fetchpriority="high" decoding="async"></div>
-  <svg class="mask" id="mask" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><mask id="m"><rect class="mr" width="1600" height="900" fill="#fff"/>
-      <text id="maskText" x="800" y="560" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="400" fill="#000">FAIZAN</text></mask></defs>
-    <rect class="mr" width="1600" height="900" fill="#0b0612" mask="url(#m)"/>
-  </svg>
   <div class="after gut">
     <span class="label">Podcast &amp; video editor · Videographer · Photographer · Lahore → worldwide</span>
     <h1>Every frame<br><span>earns</span> its place</h1>
     <p>I'm Faizan Ahmad (STRKE). Podcasts, talking-head reels, brand films and documentaries for creators, doctors, brokers, restaurants and AI leaders. Cut for retention, graded for mood, mixed so it lands. First cut in 2 days.</p>
     <div class="ctas"><a class="btn hot" href="#contact">Start a project</a><a class="btn ghost" href="#work">See the work</a></div>
   </div>
-  <span class="hint label">Scroll to roll</span>
 </section>
 
 <!-- STATEMENT -->
@@ -967,15 +956,6 @@ function setScrub(p){
 }
 addEventListener("resize",sizeScrub);
 
-// hero mask: match the SVG to the screen shape so the full name fits on phones (portrait) as well as desktop
-function fitMask(){
-  const H = Math.max(900, Math.round(1600 * innerHeight / Math.max(innerWidth,1)));
-  const svg = document.getElementById("mask"); svg.setAttribute("viewBox", `0 0 1600 ${H}`);
-  svg.querySelectorAll(".mr").forEach(r=>r.setAttribute("height", H));
-  const t = document.getElementById("maskText"), fs = H > 1200 ? 440 : 400;
-  t.setAttribute("font-size", fs); t.setAttribute("y", Math.round(H/2 + fs*0.36));
-}
-fitMask(); addEventListener("resize", fitMask);
 
 // ---------- regional rates: [Starter, Growth, Premium /month, episode, clip, hourly] ----------
 const RATES = {
@@ -1007,13 +987,10 @@ if(!reduce && window.gsap && window.ScrollTrigger){
   }
   sizeScrub();
 
-  gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"+=180%",pin:true,scrub:1}})
-    .to("#mask",{scale:38,transformOrigin:"47% 52%",ease:"power2.in",duration:1})
-    .to("#mask",{opacity:0,duration:.15},"-=.15")
-    .to(".hint",{opacity:0,duration:.1},0)
-    .fromTo(".hero .media",{scale:1.25},{scale:1,duration:1.1,ease:"none"},0)
-    .to(".hero .after",{opacity:1,duration:.3})
-    .from(".hero .after h1",{yPercent:30,duration:.3},"<");
+  // hero: shown straight away; a short settle-in on load, then a slow parallax as you scroll off it
+  gsap.from(".hero .media",{scale:1.12,duration:1.8,ease:"power3.out"});
+  gsap.from(".hero .after > *",{y:28,opacity:0,stagger:.09,duration:.9,ease:"power3.out",delay:.15});
+  gsap.to(".hero .media",{yPercent:12,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
 
   gsap.to("#say .w",{opacity:1,stagger:.05,ease:"none",
     scrollTrigger:{trigger:"#say",start:"top 75%",end:"bottom 45%",scrub:true}});
