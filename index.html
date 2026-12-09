@@ -283,7 +283,11 @@ html:not(.motion) .reel{scroll-snap-align:start}
 .vchip sup{color:var(--mute);margin-left:4px;font-size:10px}
 .vchip[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:none}
 .vchip[aria-pressed="true"] sup{color:var(--dusk)}
-.vgrid{columns:4 260px;column-gap:18px}
+.vgrid{display:grid;gap:18px;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+.vgrid+.vgrid{margin-top:18px}
+.vgrid .vc{margin:0}
+@media (max-width:900px){.vgrid.v{grid-template-columns:repeat(min(var(--n),3),minmax(0,1fr))}.vgrid.h{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr))}}
+@media (max-width:560px){.vgrid.v{grid-template-columns:repeat(2,minmax(0,1fr))}.vgrid.h{grid-template-columns:1fr}}
 @media (max-width:700px){.vfilters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.vchip{flex:none}}
 .vgroup{margin-bottom:48px}.vgroup>h3{margin:0 0 16px;font-size:13px;color:var(--heat)}
 .vc{position:relative;display:block;width:100%;border:0;padding:0;margin:0 0 18px;background:#140a1f;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;aspect-ratio:16/9;isolation:isolate;break-inside:avoid;color:var(--paper);
@@ -822,13 +826,19 @@ function renderGrid(){
   const list = vlist(vcur), g = document.getElementById("vgrid");
   fbox.querySelectorAll(".vchip").forEach(x=>x.setAttribute("aria-pressed", x.dataset.cat===vcur));
   const cards = (vs)=>vs.map((v,i)=>{ const c = vcard(v, list, false); c.style.animationDelay = Math.min(i,12)*40+"ms"; return c; });
-  if(vcur==="All"){ // grouped by niche, each with its own masonry
-    g.className = "";
+  // landscape and vertical cuts get separate rows; columns = item count (max 6, else two even rows) so rows end flush
+  const rows = (vs)=>[vs.filter(v=>!v.vertical), vs.filter(v=>v.vertical)].filter(r=>r.length).map(r=>{
+    const grid = document.createElement("div"), cap = r[0].vertical ? 6 : 3;
+    grid.className = "vgrid " + (r[0].vertical ? "v" : "h");
+    grid.style.setProperty("--n", r.length<=cap ? r.length : Math.ceil(r.length/Math.ceil(r.length/cap)));
+    grid.append(...cards(r)); return grid; });
+  g.className = "";
+  if(vcur==="All"){ // grouped by niche
     g.replaceChildren(...vcats.slice(1).map(c=>{ const sec = document.createElement("div"); sec.className = "vgroup";
-      const h = document.createElement("h3"); h.className = "label"; h.textContent = `${c} · ${list.filter(v=>v.category===c).length}`;
-      const grid = document.createElement("div"); grid.className = "vgrid"; grid.append(...cards(list.filter(v=>v.category===c)));
-      sec.append(h, grid); return sec; }));
-  } else { g.className = "vgrid"; g.replaceChildren(...cards(list)); }
+      const vs = list.filter(v=>v.category===c);
+      const h = document.createElement("h3"); h.className = "label"; h.textContent = `${c} · ${vs.length}`;
+      sec.append(h, ...rows(vs)); return sec; }));
+  } else g.replaceChildren(...rows(list));
   document.getElementById("cat-sub").textContent = vcur==="All" ? `${list.length} selected edits, grouped by niche.` : `${list.length} selected ${vcur.toLowerCase()} edits.`;
   if(window.ScrollTrigger) ScrollTrigger.refresh();
 }
