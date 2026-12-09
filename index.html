@@ -381,18 +381,6 @@ html:not(.motion) .reel{scroll-snap-align:start}
   </div>
 </section>
 
-<!-- SCRUB: scroll plays videos/scrub.mp4 frame by frame -->
-<section class="scrub" id="scrub" aria-label="How I work, in four steps">
-  <canvas id="scrubc" aria-hidden="true"></canvas>
-  <div class="stages gut">
-    <div class="stage"><span class="label">Step 1 · Raw</span><h2>Hours of footage</h2><p>Cards and Drive folders pulled in, synced and transcribed with Whisper. Every take logged.</p></div>
-    <div class="stage"><span class="label">Step 2 · Cut</span><h2>One clear story</h2><p>The hook up front, the dead air gone, the best line last. B-roll timed to the words.</p></div>
-    <div class="stage"><span class="label">Step 3 · Grade</span><h2>A look that fits</h2><p>S-Log3 and DJI 10-bit brought to Rec.709, skin kept true, a look per client.</p></div>
-    <div class="stage"><span class="label">Step 4 · Deliver</span><h2>Ready to post</h2><p>Captions checked word by word, loudness matched, every aspect ratio the platform wants.</p></div>
-  </div>
-  <div class="bar2"><i id="scrubbar"></i></div>
-</section>
-
 <!-- CHAPTERS (featured work)
      data-preview = short muted loop in videos/ (5-15 s, 720p, no audio, under ~8 MB)
      data-full    = YouTube/Instagram/Drive link, a local mp4, "#section" to jump, or "" = "full cut on request" card -->
@@ -486,6 +474,18 @@ html:not(.motion) .reel{scroll-snap-align:start}
   <ul class="tools">
     <li><b>Edit</b> Premiere Pro</li><li><b>Edit</b> Film Craft</li><li><b>Titles</b> After Effects</li><li><b>Export</b> Media Encoder</li><li><b>Stills</b> Photoshop</li><li><b>Text</b> Hyperframes</li><li><b>AI</b> Whisper</li><li><b>AI</b> Claude Code</li><li><b>AI</b> Premiere AI tools</li><li><b>Pipeline</b> FFmpeg</li><li><b>Setup</b> Ryzen 9 · RTX 3080 Ti · UPS + 100 Mbps</li>
   </ul>
+</section>
+
+<!-- SCRUB: scroll plays videos/scrub.mp4 frame by frame -->
+<section class="scrub" id="scrub" aria-label="How I work, in four steps">
+  <canvas id="scrubc" aria-hidden="true"></canvas>
+  <div class="stages gut">
+    <div class="stage"><span class="label">Step 1 · Raw</span><h2>Hours of footage</h2><p>Cards and Drive folders pulled in, synced and transcribed with Whisper. Every take logged.</p></div>
+    <div class="stage"><span class="label">Step 2 · Cut</span><h2>One clear story</h2><p>The hook up front, the dead air gone, the best line last. B-roll timed to the words.</p></div>
+    <div class="stage"><span class="label">Step 3 · Grade</span><h2>A look that fits</h2><p>S-Log3 and DJI 10-bit brought to Rec.709, skin kept true, a look per client.</p></div>
+    <div class="stage"><span class="label">Step 4 · Deliver</span><h2>Ready to post</h2><p>Captions checked word by word, loudness matched, every aspect ratio the platform wants.</p></div>
+  </div>
+  <div class="bar2"><i id="scrubbar"></i></div>
 </section>
 
 <!-- PROCESS -->
@@ -984,9 +984,6 @@ if(!reduce && window.gsap && window.ScrollTrigger){
   gsap.to("#say .w",{opacity:1,stagger:.05,ease:"none",
     scrollTrigger:{trigger:"#say",start:"top 75%",end:"bottom 45%",scrub:true}});
 
-  ScrollTrigger.create({trigger:"#scrub",start:"top top",end:"+=300%",pin:true,scrub:true,onUpdate:s=>setScrub(s.progress)});
-  setScrub(0);
-
   document.querySelectorAll(".chapter").forEach(ch=>{
     gsap.timeline({scrollTrigger:{trigger:ch,start:"top top",end:"+=120%",pin:true,scrub:1}})
       .to(ch.querySelector(".frame"),{clipPath:"inset(0% 0% 0% 0% round 0px)",ease:"power2.out"})
@@ -999,6 +996,10 @@ if(!reduce && window.gsap && window.ScrollTrigger){
   const dist = ()=>Math.max(0, track.scrollWidth - innerWidth);
   gsap.to(track,{x:()=>-dist(),ease:"none",
     scrollTrigger:{trigger:".reels",start:"top top",end:()=>"+="+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
+
+  // pins must be created in page order: #scrub sits below the chapters and reels
+  ScrollTrigger.create({trigger:"#scrub",start:"top top",end:"+=300%",pin:true,scrub:true,onUpdate:s=>setScrub(s.progress)});
+  setScrub(0);
 
   gsap.utils.toArray(".craft > div, .niche, .case, .plan, .steps li").forEach(el=>{
     gsap.from(el,{y:40,opacity:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 95%",once:true}});
