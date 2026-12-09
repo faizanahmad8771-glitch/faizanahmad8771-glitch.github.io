@@ -161,6 +161,11 @@ html:not(.motion) .scrub .bar2{display:none}
 .chapter h3{font-size:clamp(46px,9vw,160px);text-shadow:0 6px 40px rgba(0,0,0,.35);max-width:12ch}
 .chapter .meta{display:grid;gap:6px;text-align:right;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-shadow:0 2px 12px rgba(0,0,0,.6);max-width:44ch}
 .chapter .meta b{color:var(--sun);font-weight:600}
+.chapter .play{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;padding:16px 26px 16px 18px;border-radius:999px;
+  background:rgba(11,6,18,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,244,236,.25);color:var(--paper);
+  font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:background .25s,transform .25s}
+.chapter .play svg{width:34px;height:34px;padding:8px;border-radius:50%;background:var(--heat);fill:#fff}
+.chapter .frame:hover .play,.chapter .frame:focus-visible .play{background:var(--heat);transform:translate(-50%,-50%) scale(1.06)}
 .chapter .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,6,18,.8),transparent 60%);z-index:1}
 .chapter .num{position:absolute;top:calc(env(safe-area-inset-top,0px) + 76px);z-index:2;font-family:var(--mono);font-size:12px;letter-spacing:.14em}
 
@@ -390,38 +395,38 @@ html:not(.motion) .reel{scroll-snap-align:start}
 <div id="work">
   <div class="shead gut"><h2>Selected <span>work</span></h2><p>Real client projects. Click a chapter to watch it, or to ask for the full cut.</p></div>
 
-  <section class="chapter" data-project="Hyundai GRW" data-title="Hyundai GRW" data-preview="" data-full="" data-fb="b">
+  <section class="chapter" data-project="Hyundai GRW" data-title="Hyundai GRW" data-poster="media/stills/hyundai.jpg" data-preview="" data-full="" data-fb="b">
     <div class="frame" tabindex="0" role="button" aria-label="Watch Hyundai GRW"><div class="media"></div><div class="shade"></div></div>
     <span class="num label gut">Chapter 01 / 06</span>
     <div class="copy gut"><h3>Hyundai GRW</h3><div class="meta"><span>Hyundai · automotive commercial</span><span>Featured on Behance</span><b>Watch the full film</b></div></div>
   </section>
 
-  <section class="chapter" data-title="AI Across Borders" data-preview="media/previews/podcast-set.mp4" data-poster="media/thumbs/podcast-set.jpg" data-full="https://www.youtube.com/channel/UC8HKpgUh9h-KnfXcMsttxGA" data-fb="d">
-    <div class="frame" tabindex="0" role="button" aria-label="Watch AI Across Borders on YouTube (opens a new tab)"><div class="media"></div><div class="shade"></div></div>
+  <section class="chapter" data-title="AI Across Borders" data-poster="media/stills/podcast.jpg" data-full="media/full/L02.mp4" data-fb="d">
+    <div class="frame" tabindex="0" role="button" aria-label="Watch the AI Across Borders trailer"><div class="media"></div><div class="shade"></div></div>
     <span class="num label gut">Chapter 02 / 06</span>
     <div class="copy gut"><h3>AI Across Borders</h3><div class="meta"><span>Dr. Ayesha Khanna · Amplify Potential (Addo AI)</span><span>Podcast edit · Social clips · Chapters &amp; descriptions</span><b>Apr 2026 – present · 16:9 + 9:16</b></div></div>
   </section>
 
-  <section class="chapter" data-title="Coya" data-preview="media/previews/coya.mp4" data-poster="media/thumbs/coya.jpg" data-full="media/full/coya.mp4" data-fb="e">
+  <section class="chapter" data-title="Coya" data-poster="media/stills/coya.jpg" data-full="media/full/coya.mp4" data-fb="e">
     <div class="frame" tabindex="0" role="button" aria-label="Watch the Coya event film"><div class="media"></div><div class="shade"></div></div>
     <span class="num label gut">Chapter 03 / 06</span>
     <div class="copy gut"><h3>Coya</h3><div class="meta"><span>Coya · restaurant event film</span><span>4K · edit + grade</span><b>Watch · 1:52</b></div></div>
   </section>
 
-  <section class="chapter" data-title="Personal-brand reels" data-preview="media/previews/L05.mp4" data-poster="media/thumbs/L05.webp" data-full="#reels" data-fb="e">
-    <div class="frame" tabindex="0" role="button" aria-label="Jump to the personal-brand reels"><div class="media"></div><div class="shade"></div></div>
+  <section class="chapter" data-title="Personal-brand reels" data-poster="media/stills/reels.jpg" data-full="media/full/L05.mp4" data-fb="e">
+    <div class="frame" tabindex="0" role="button" aria-label="Watch a personal-brand reel"><div class="media"></div><div class="shade"></div></div>
     <span class="num label gut">Chapter 04 / 06</span>
     <div class="copy gut"><h3>Personal-brand reels</h3><div class="meta"><span>Noon clients: Louise, Jack Milne, David, Kane Baron, Ash Morris, Pavan, Sara Giardina</span><span>Talking-head edit · Captions · Grade · B-roll</span><b>9:16 · a distinct style per client</b></div></div>
   </section>
 
 
-  <section class="chapter" data-title="Indus Conclave 2025" data-preview="media/previews/L23.mp4" data-poster="media/thumbs/L23.webp" data-full="media/full/L23.mp4" data-fb="b">
+  <section class="chapter" data-title="Indus Conclave 2025" data-poster="media/stills/indus.jpg" data-full="media/full/L23.mp4" data-fb="b">
     <div class="frame" tabindex="0" role="button" aria-label="Watch an Indus Conclave 2025 highlight film"><div class="media"></div><div class="shade"></div></div>
     <span class="num label gut">Chapter 05 / 06</span>
     <div class="copy gut"><h3>Indus Conclave 2025</h3><div class="meta"><span>University of Central Punjab</span><span>Shoot + edit · 70+ testimonials · 40+ reels</span><b>4 highlight films</b></div></div>
   </section>
 
-  <section class="chapter" data-title="Taakra" data-preview="media/previews/takra.mp4" data-poster="media/thumbs/takra.jpg" data-full="media/full/takra.mp4" data-fb="a">
+  <section class="chapter" data-title="Taakra" data-poster="media/stills/taakra.jpg" data-full="media/full/takra.mp4" data-fb="a">
     <div class="frame" tabindex="0" role="button" aria-label="Watch the Taakra teaser"><div class="media"></div><div class="shade"></div></div>
     <span class="num label gut">Chapter 06 / 06</span>
     <div class="copy gut"><h3>Taakra teaser</h3><div class="meta"><span>Taakra · event teaser</span><span>4K · edit + grade + titles</span><b>Watch · 1:05</b></div></div>
@@ -771,7 +776,8 @@ const bestOf = name => ALL.filter(v=>v.project===name).sort((a,b)=>b.score-a.sco
 document.querySelectorAll(".chapter").forEach(ch=>{
   const v = ch.dataset.project && bestOf(ch.dataset.project);
   if(v){ ch.dataset.ccv = v.id; ch.dataset.preview = v.preview; ch.querySelector(".meta b").textContent = `Watch · ${mmss(v.duration)}`; }
-  media(ch.querySelector(".media"), ch.dataset.preview, ch.dataset.fb, v ? v.thumb : (ch.dataset.poster||""), !!(v || ch.dataset.poster));
+  media(ch.querySelector(".media"), "", ch.dataset.fb, ch.dataset.poster || (v ? v.thumb : ""));   // still only; full video opens in the player
+  ch.querySelector(".frame").insertAdjacentHTML("beforeend",'<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Play full video</span>');
   bindOpen(ch.querySelector(".frame"), ch.dataset);
 });
 document.querySelectorAll(".reel").forEach(r=>{
