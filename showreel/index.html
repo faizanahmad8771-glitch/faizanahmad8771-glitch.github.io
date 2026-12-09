@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Faizan Ahmad · Showreel (preview cut)</title>
+<!--
+  HYPERFRAMES COMPOSITION — Faizan Ahmad showreel, preview cut.
+  Played on the site by <hyperframes-player>. 1920x1080, 43 s.
+
+  EVERY SHOT IS A SWAP SLOT. To use new footage, replace the file in showreel/media/
+  (same name) or change the `src` of the <video> marked SLOT rNN below. Keep each clip
+  at least as long as its data-duration. Captions sit next to each slot.
+  All footage here is real client work. Nothing is stock or invented.
+
+  When the finished showreel is exported as an mp4, the site can play that file instead:
+  set SHOWREEL_VIDEO in index.html (see the comment there).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;600&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;background:#0a0a0a}
+  #root{position:relative;width:100%;height:100%;overflow:hidden;background:#0a0a0a;color:#f2efe9;font-family:"Inter Tight",system-ui,sans-serif}
+  .layer{position:absolute;inset:0}
+  .shot{position:absolute;inset:0;overflow:hidden;opacity:0;background:#0a0a0a}
+  .cam{position:absolute;inset:0;will-change:transform}
+  .cam video{display:block;width:100%;height:100%;object-fit:cover}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;letter-spacing:.28em;text-transform:uppercase}
+  .disp{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.86;margin:0}
+  .acc{color:#ff5a3c}
+  .line{display:block;overflow:hidden;padding:.04em 0}
+  .ch{display:inline-block}
+
+  /* captions: one per shot */
+  .cap{position:absolute;left:72px;bottom:64px;display:flex;gap:28px;align-items:baseline;font-size:17px;color:rgba(242,239,233,.86);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+  .cap b{font-weight:500;color:#ff5a3c}
+
+  /* film frame: corners + grain + vignette, always on top */
+  #frame{position:absolute;inset:0;pointer-events:none;z-index:50}
+  #frame .vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+  #frame .grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  #hud{position:absolute;inset:0;z-index:40;pointer-events:none;opacity:0}
+  #hud .tl,#hud .tr{position:absolute;top:56px;font-size:15px;color:rgba(242,239,233,.7)}
+  #hud .tl{left:72px}#hud .tr{right:72px}
+  .mark{position:absolute;width:26px;height:26px;border-color:rgba(242,239,233,.55);border-style:solid;border-width:0}
+  .mark.a{left:36px;top:36px;border-left-width:1px;border-top-width:1px}
+  .mark.b{right:36px;top:36px;border-right-width:1px;border-top-width:1px}
+  .mark.c{left:36px;bottom:36px;border-left-width:1px;border-bottom-width:1px}
+  .mark.d{right:36px;bottom:36px;border-right-width:1px;border-bottom-width:1px}
+
+  /* intro */
+  #intro{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0a0a0a;z-index:30}
+  #intro .name{font-size:300px;letter-spacing:.005em;white-space:nowrap}
+  #intro .rule{display:block;width:1240px;height:2px;background:#f2efe9;margin:34px 0 30px;transform-origin:50% 50%}
+  #intro .role{font-size:26px;color:rgba(242,239,233,.82)}
+
+  /* word cards */
+  .word{display:flex;align-items:center;justify-content:center;background:#0a0a0a;opacity:0}
+  .word .disp{font-size:400px;white-space:nowrap}
+
+  /* cinemascope + panel layouts */
+  .scope{position:absolute;inset:0}
+  .panels{position:absolute;inset:0;display:flex;gap:24px;padding:0 48px;background:#0a0a0a}
+  .panel{position:relative;flex:1;overflow:hidden}
+  .panel .cam video{object-fit:cover}
+  .split .panel{position:absolute;flex:none}
+  .split .p1{left:210px;top:0;width:640px;height:1080px}
+  .split .p2{right:300px;top:150px;width:520px;height:930px}
+  .split .tag{position:absolute;right:300px;top:84px;font-size:15px;color:rgba(242,239,233,.7)}
+
+  /* end */
+  #end{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0a0a0a;opacity:0;z-index:35}
+  #end .made{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #end .made .disp{font-size:230px;text-align:center}
+  #end .sign{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:150px}
+  #end .sign .disp{font-size:210px;white-space:nowrap}
+  #end .sign .rule{display:block;width:900px;height:1px;background:rgba(242,239,233,.6);margin:30px 0 26px}
+  #end .sign .role{font-size:24px;color:rgba(242,239,233,.82)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="showreel" data-start="0" data-width="1920" data-height="1080" data-duration="43">
+
+  <!-- original sound bed (synthesized, no samples). Swap for a licensed track: same id, same length. -->
+  <audio id="bed" src="media/bed.m4a" data-start="0" data-duration="43" data-track-index="9" data-volume="0.9"></audio>
+
+  <!-- S1 · 5.0 · full-bleed slit reveal -->
+  <div class="shot" id="s1"><div class="cam" id="c1">
+    <!-- SLOT r01 -->
+    <video id="v1" class="clip" src="media/r01.mp4" muted playsinline data-start="5" data-duration="3.8" data-track-index="1"></video>
+  </div><div class="cap mono"><b>01</b><span>Coya · Restaurant event film</span></div></div>
+
+  <!-- W1 · STORY -->
+  <div class="layer word" id="w1"><h2 class="disp split">Story<span class="acc">.</span></h2></div>
+
+  <!-- S2 · 9.6 · cinemascope -->
+  <div class="shot" id="s2"><div class="scope" id="sc2"><div class="cam" id="c2">
+    <!-- SLOT r02 -->
+    <video id="v2" class="clip" src="media/r02.mp4" muted playsinline data-start="9.6" data-duration="3.8" data-track-index="1"></video>
+  </div></div><div class="cap mono"><b>02</b><span>AI Across Borders · Podcast trailer</span></div></div>
+
+  <!-- S3 · 12.8 · side wipe, push in -->
+  <div class="shot" id="s3"><div class="cam" id="c3">
+    <!-- SLOT r03 -->
+    <video id="v3" class="clip" src="media/r03.mp4" muted playsinline data-start="12.8" data-duration="3.8" data-track-index="1"></video>
+  </div><div class="cap mono"><b>03</b><span>Indus Conclave 2025 · Highlight film</span></div></div>
+
+  <!-- W2 · MOTION -->
+  <div class="layer word" id="w2"><h2 class="disp split">Motion<span class="acc">.</span></h2></div>
+
+  <!-- S4 · 17.2 · vertical triptych -->
+  <div class="shot" id="s4"><div class="panels">
+    <!-- SLOT r04 / r05 / r06 (9:16) -->
+    <div class="panel" id="p41"><div class="cam" id="c41"><video id="v41" class="clip" src="media/r04.mp4" muted playsinline data-start="17.2" data-duration="3.6" data-track-index="1"></video></div></div>
+    <div class="panel" id="p42"><div class="cam" id="c42"><video id="v42" class="clip" src="media/r05.mp4" muted playsinline data-start="17.2" data-duration="3.6" data-track-index="2"></video></div></div>
+    <div class="panel" id="p43"><div class="cam" id="c43"><video id="v43" class="clip" src="media/r06.mp4" muted playsinline data-start="17.2" data-duration="3.6" data-track-index="3"></video></div></div>
+  </div><div class="cap mono"><b>04</b><span>BYD · Crazy Cones · Afsana</span></div></div>
+
+  <!-- S5 · 20.4 · zoom reveal -->
+  <div class="shot" id="s5"><div class="cam" id="c5">
+    <!-- SLOT r07 -->
+    <video id="v5" class="clip" src="media/r07.mp4" muted playsinline data-start="20.4" data-duration="3.0" data-track-index="1"></video>
+  </div><div class="cap mono"><b>05</b><span>XLR8 · Product reel</span></div></div>
+
+  <!-- W3 · DETAIL -->
+  <div class="layer word" id="w3"><h2 class="disp split">Detail<span class="acc">.</span></h2></div>
+
+  <!-- S6 · 24.4 · asymmetric split -->
+  <div class="shot split" id="s6">
+    <!-- SLOT r08 / r09 (9:16) -->
+    <div class="panel p1" id="p61"><div class="cam" id="c61"><video id="v61" class="clip" src="media/r08.mp4" muted playsinline data-start="24.4" data-duration="3.8" data-track-index="1"></video></div></div>
+    <div class="panel p2" id="p62"><div class="cam" id="c62"><video id="v62" class="clip" src="media/r09.mp4" muted playsinline data-start="24.4" data-duration="3.8" data-track-index="2"></video></div></div>
+    <div class="tag mono">Product · close-up</div>
+    <div class="cap mono"><b>06</b><span>Braize · CBH</span></div>
+  </div>
+
+  <!-- S7 · 27.6 · low-light fade -->
+  <div class="shot" id="s7"><div class="cam" id="c7">
+    <!-- SLOT r10 -->
+    <video id="v7" class="clip" src="media/r10.mp4" muted playsinline data-start="27.6" data-duration="3.8" data-track-index="1"></video>
+  </div><div class="cap mono"><b>07</b><span>Taakra · Event teaser</span></div></div>
+
+  <!-- W4 · IMPACT -->
+  <div class="layer word" id="w4"><h2 class="disp split">Impact<span class="acc">.</span></h2></div>
+
+  <!-- S8 · 32.2 · four hard cuts -->
+  <div class="shot" id="s8">
+    <!-- SLOT r11 / r12 / r13 / r14 -->
+    <div class="cam" id="c81"><video id="v81" class="clip" src="media/r11.mp4" muted playsinline data-start="32.2" data-duration="0.7" data-track-index="1"></video></div>
+    <div class="cam" id="c82"><video id="v82" class="clip" src="media/r12.mp4" muted playsinline data-start="32.9" data-duration="0.7" data-track-index="2"></video></div>
+    <div class="cam" id="c83"><video id="v83" class="clip" src="media/r13.mp4" muted playsinline data-start="33.6" data-duration="0.7" data-track-index="3"></video></div>
+    <div class="cam" id="c84"><video id="v84" class="clip" src="media/r14.mp4" muted playsinline data-start="34.3" data-duration="0.7" data-track-index="4"></video></div>
+    <div class="cap mono"><b>08</b><span>Coya · Indus Conclave · Taakra</span></div>
+  </div>
+
+  <!-- HUD + intro + end -->
+  <div id="hud"><span class="tl mono">Faizan Ahmad</span><span class="tr mono">Showreel · preview cut</span></div>
+
+  <div class="layer" id="intro">
+    <h1 class="disp name split" id="iname">Faizan Ahmad</h1>
+    <span class="rule" id="irule"></span>
+    <p class="mono role" id="irole">Video editor / Visual storyteller</p>
+  </div>
+
+  <div class="layer" id="end">
+    <div class="made" id="made"><h2 class="disp"><span class="line split">Made to make</span><span class="line split">an impact<span class="acc">.</span></span></h2></div>
+    <div class="sign" id="sign">
+      <h2 class="disp split" id="ename">Faizan Ahmad</h2>
+      <span class="rule" id="erule"></span>
+      <p class="mono role" id="erole">Video editor / Creative professional</p>
+    </div>
+  </div>
+
+  <div id="frame"><div class="vig"></div><div class="grain"></div>
+    <span class="mark a"></span><span class="mark b"></span><span class="mark c"></span><span class="mark d"></span></div>
+</div>
+
+<script>
+  // split text into masked characters (static DOM work, deterministic)
+  document.querySelectorAll(".split").forEach(function (el) {
+    var out = "";
+    el.childNodes.forEach(function (n) {
+      if (n.nodeType === 3) out += n.textContent.split("").map(function (c) {
+        return c === " " ? '<span class="ch">&nbsp;</span>' : '<span class="ch">' + c + "</span>";
+      }).join("");
+      else if (n.nodeType === 1) { n.classList.add("ch"); out += n.outerHTML; }
+    });
+    el.innerHTML = '<span class="line">' + out + "</span>";
+  });
+  var chars = function (sel) { return document.querySelectorAll(sel + " .ch"); };
+
+  var E = "power4.out", IO = "power3.inOut";
+  var FULL = "inset(0% 0% 0% 0%)";
+  window.__timelines = window.__timelines || {};
+  var tl = gsap.timeline({ paused: true });
+
+  /* ---------- INTRO 0 to 5 ---------- */
+  tl.fromTo(".mark", { opacity: 0 }, { opacity: 1, duration: 1.2, stagger: 0.08, ease: "none" }, 0.2)
+    .fromTo("#irule", { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: IO }, 0.3)
+    .fromTo(chars("#iname"), { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.045, ease: E }, 0.9)
+    .fromTo("#irole", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" }, 1.9)
+    .fromTo("#iname", { scale: 1 }, { scale: 1.035, duration: 3.6, ease: "none" }, 1.2)
+    .to(chars("#iname"), { yPercent: -110, duration: 0.6, stagger: 0.025, ease: "power3.in" }, 4.3)
+    .to("#irole", { opacity: 0, duration: 0.4 }, 4.3)
+    .to("#irule", { scaleX: 0, duration: 0.6, ease: IO }, 4.35)
+    .to("#intro", { opacity: 0, duration: 0.01 }, 5.0)
+    .fromTo("#hud", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 5.4);
+
+  /* ---------- helpers ---------- */
+  function grade(sel, t) { // footage arrives monochrome and dim, then blooms into colour
+    tl.fromTo(sel, { filter: "grayscale(1) brightness(0.55)" }, { filter: "grayscale(0) brightness(1)", duration: 1.1, ease: "power2.out" }, t);
+  }
+  function capIn(shot, t) {
+    tl.fromTo(shot + " .cap", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, t);
+  }
+  function word(id, t) { // black card wipes down over the frame, letters rise, accent dot lands
+    tl.set(id, { opacity: 1 }, t)
+      .fromTo(id, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: FULL, duration: 0.45, ease: IO }, t)
+      .fromTo(chars(id), { yPercent: 105 }, { yPercent: 0, duration: 0.7, stagger: 0.035, ease: E }, t + 0.12)
+      .fromTo(id + " .disp", { scale: 1.06 }, { scale: 1, duration: 1.4, ease: "power2.out" }, t)
+      .set(id, { opacity: 0 }, t + 2.4);
+  }
+  function hideAfter(shot, t) { tl.set(shot, { opacity: 0 }, t); }
+
+  /* ---------- S1 coya: horizontal slit opens ---------- */
+  tl.set("#s1", { opacity: 1 }, 5.0)
+    .fromTo("#s1", { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: FULL, duration: 1.0, ease: IO }, 5.0)
+    .fromTo("#c1", { scale: 1.16 }, { scale: 1.02, duration: 3.4, ease: "power2.out" }, 5.0);
+  grade("#c1", 5.2); capIn("#s1", 5.8);
+  word("#w1", 8.2); hideAfter("#s1", 9.0);
+
+  /* ---------- S2 podcast: cinemascope bars ---------- */
+  tl.set("#s2", { opacity: 1 }, 9.6)
+    .fromTo("#s2", { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: FULL, duration: 0.01 }, 9.6)
+    .fromTo("#sc2", { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: "inset(12% 0% 12% 0%)", duration: 0.9, ease: IO }, 9.6)
+    .fromTo("#c2", { scale: 1.08, x: -30 }, { scale: 1, x: 30, duration: 3.6, ease: "none" }, 9.6);
+  grade("#c2", 9.8); capIn("#s2", 10.3);
+
+  /* ---------- S3 Indus: side wipe, slow push in ---------- */
+  tl.set("#s3", { opacity: 1 }, 12.8)
+    .fromTo("#s3", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: FULL, duration: 0.8, ease: IO }, 12.8)
+    .fromTo("#c3", { scale: 1.0 }, { scale: 1.12, duration: 3.4, ease: "power1.in" }, 12.8);
+  grade("#c3", 12.9); capIn("#s3", 13.4);
+  hideAfter("#s2", 13.8);
+  word("#w2", 15.8); hideAfter("#s3", 16.6);
+
+  /* ---------- S4 triptych: panels rise one after another ---------- */
+  tl.set("#s4", { opacity: 1 }, 17.2)
+    .fromTo("#s4", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: FULL, duration: 0.01 }, 17.2)
+    .fromTo(["#p41", "#p42", "#p43"], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: FULL, duration: 0.8, stagger: 0.14, ease: IO }, 17.2)
+    .fromTo(["#c41", "#c42", "#c43"], { scale: 1.2, yPercent: 4 }, { scale: 1.02, yPercent: 0, duration: 3.2, stagger: 0.14, ease: "power2.out" }, 17.2);
+  grade(["#c41", "#c42", "#c43"], 17.4); capIn("#s4", 17.9);
+
+  /* ---------- S5 XLR8: zoom reveal from the centre ---------- */
+  tl.set("#s5", { opacity: 1 }, 20.4)
+    .fromTo("#s5", { clipPath: "inset(32% 34% 32% 34%)" }, { clipPath: FULL, duration: 0.9, ease: IO }, 20.4)
+    .fromTo("#c5", { scale: 1.35 }, { scale: 1.0, duration: 2.6, ease: "power3.out" }, 20.4);
+  capIn("#s5", 21.0); hideAfter("#s4", 21.4);
+  word("#w3", 23.0); hideAfter("#s5", 23.8);
+
+  /* ---------- S6 split: opposing reveals ---------- */
+  tl.set("#s6", { opacity: 1 }, 24.4)
+    .fromTo("#p61", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: FULL, duration: 0.9, ease: IO }, 24.4)
+    .fromTo("#p62", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: FULL, duration: 0.9, ease: IO }, 24.55)
+    .fromTo("#c61", { scale: 1.14 }, { scale: 1.0, duration: 3.4, ease: "power2.out" }, 24.4)
+    .fromTo("#c62", { scale: 1.0 }, { scale: 1.1, duration: 3.4, ease: "none" }, 24.55)
+    .fromTo("#s6 .tag", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 25.2);
+  grade(["#c61", "#c62"], 24.6); capIn("#s6", 25.1);
+
+  /* ---------- S7 Taakra: rises out of the dark ---------- */
+  tl.set("#s7", { opacity: 1 }, 27.6)
+    .fromTo("#s7", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: FULL, duration: 0.8, ease: IO }, 27.6)
+    .fromTo("#c7", { scale: 1.2, filter: "blur(10px) brightness(0.3)" }, { scale: 1.04, filter: "blur(0px) brightness(1)", duration: 1.4, ease: "power2.out" }, 27.6)
+    .to("#c7", { scale: 1.0, duration: 1.8, ease: "none" }, 29.0);
+  capIn("#s7", 28.3); hideAfter("#s6", 28.6);
+  word("#w4", 30.8); hideAfter("#s7", 31.6);
+
+  /* ---------- S8 four hard cuts ---------- */
+  tl.set("#s8", { opacity: 1 }, 32.2);
+  ["#c81", "#c82", "#c83", "#c84"].forEach(function (c, i) {
+    tl.fromTo(c, { scale: 1.1 }, { scale: 1.0, duration: 0.7, ease: "power2.out" }, 32.2 + i * 0.7);
+  });
+  tl.set("#s8 .cap", { opacity: 1 }, 32.2);
+
+  /* ---------- END 35 to 43 ---------- */
+  tl.to("#hud", { opacity: 0, duration: 0.4 }, 34.7)
+    .set("#end", { opacity: 1 }, 35.0)
+    .fromTo("#end", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: FULL, duration: 0.5, ease: IO }, 35.0)
+    .fromTo(chars("#made"), { yPercent: 108 }, { yPercent: 0, duration: 0.9, stagger: 0.03, ease: E }, 35.25)
+    .fromTo("#made .disp", { scale: 1.08 }, { scale: 1, duration: 3.2, ease: "power2.out" }, 35.0)
+    .to(chars("#made"), { yPercent: -108, duration: 0.55, stagger: 0.015, ease: "power3.in" }, 37.8)
+    .fromTo(chars("#ename"), { yPercent: 110 }, { yPercent: 0, duration: 1.0, stagger: 0.04, ease: E }, 38.5)
+    .fromTo("#erule", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: IO }, 38.9)
+    .fromTo("#erole", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" }, 39.3);
+
+  window.__timelines["showreel"] = tl;
+</script>
+</body>
+</html>
