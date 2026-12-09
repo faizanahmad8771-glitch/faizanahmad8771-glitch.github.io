@@ -91,8 +91,13 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
 .hero{position:relative;height:100vh;height:100svh;overflow:hidden}
 .hero .media{z-index:0}
 .hero .after{position:absolute;inset:0;z-index:3;display:grid;align-content:end;gap:18px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 80px);
-  background:linear-gradient(0deg,rgba(11,6,18,.92),rgba(11,6,18,.35) 55%,rgba(11,6,18,.55)),linear-gradient(90deg,rgba(11,6,18,.75),rgba(11,6,18,0) 65%)}
-.hero .media img.poster{object-position:50% 45%;filter:saturate(1.05)}
+  background:
+    radial-gradient(60% 55% at 8% 92%,rgba(255,61,127,.38),transparent 70%),
+    radial-gradient(45% 45% at 96% 8%,rgba(47,214,201,.22),transparent 70%),
+    linear-gradient(0deg,rgba(11,6,18,.9) 0%,rgba(11,6,18,.45) 42%,rgba(11,6,18,.05) 72%,rgba(11,6,18,.35) 100%),
+    linear-gradient(90deg,rgba(11,6,18,.6),rgba(11,6,18,0) 60%)}
+.hero .media img.poster{object-position:50% 40%;filter:saturate(1.1) contrast(1.05)}
+@media (max-aspect-ratio:1/1){.hero .media img.poster{object-position:76% 40%}}
 .hero .after h1{font-size:clamp(52px,12vw,200px)}
 .hero .after h1 span{color:var(--heat)}
 .hero .after p{max-width:52ch;color:var(--paper);opacity:.9;margin:0}
